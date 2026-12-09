@@ -5,1980 +5,604 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>西交常用网站汇总</title>
   <link rel="icon" href="assets/xjtu-links-icon.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the first paint. -->
+  <script>
+    try {
+      if (localStorage.getItem("xjtu-links-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch {}
+  </script>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f3ee;
-      --panel: #fffdf9;
-      --text: #221f1f;
-      --muted: #6f6a64;
-      --line: #e7ded3;
-      --brand: #b91c1c;
-      --brand-dark: #8f1212;
-      --gold: #b7791f;
-      --blue: #2563a8;
-      --green: #16815f;
-      --ink: #2d2a26;
-      --shadow: 0 18px 48px rgba(50, 35, 24, 0.12);
-      --radius: 8px;
-      --side-rail-sticky-top: 145px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        linear-gradient(135deg, rgba(185, 28, 28, 0.09), transparent 38%),
-        linear-gradient(315deg, rgba(37, 99, 168, 0.08), transparent 34%),
-        var(--bg);
-      color: var(--text);
-      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
-      line-height: 1.65;
-    }
-
-    body.mobile-scroll-lock {
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    .shell {
-      width: min(1200px, calc(100% - 32px));
-      margin: 0 auto;
-      max-width: 100%;
-      min-width: 0;
-    }
-
-    .hero {
-      padding: 34px 0 18px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .hero-main,
-    .notice,
-    .admission-strip,
-    .toolbar,
-    .category-nav,
-    .updated-panel,
-    .developing-panel,
-    .site-card,
-    .empty-state,
-    .note-box {
-      background: rgba(255, 253, 249, 0.92);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .hero-main {
-      padding: 28px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-main::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 6px;
-      background: linear-gradient(var(--brand), var(--gold), var(--blue));
-    }
-
-    .kicker {
-      margin: 0 0 6px;
-      color: var(--brand-dark);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(30px, 5vw, 54px);
-      line-height: 1.08;
-      letter-spacing: 0;
-    }
-
-    .lead {
-      max-width: 760px;
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 16px;
-      text-indent: 2em;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .stat {
-      min-width: 0;
-      padding: 13px 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff8ef;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 24px;
-      line-height: 1.1;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .notice {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      background: #2d2a26;
-      color: #fffaf2;
-    }
-
-    .notice h2 {
-      margin: 0;
-      font-size: 19px;
-      line-height: 1.3;
-      letter-spacing: 0;
-    }
-
-    .mobile-collapse-toggle {
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      text-align: left;
-      cursor: default;
-    }
-
-    .collapse-indicator {
-      display: none;
-    }
-
-    .notice .collapsible-body {
-      display: grid;
-      gap: 14px;
-    }
-
-    .notice p {
-      margin: 8px 0 0;
-      color: #e8ddcf;
-      font-size: 14px;
-      text-indent: 2em;
-    }
-
-    .notice-legend {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .notice-legend li {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 10px;
-      align-items: start;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding-top: 8px;
-      color: #f6eadb;
-      font-size: 13px;
-    }
-
-    .notice-legend strong {
-      color: #ffd58a;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .notice-legend span {
-      color: #e8ddcf;
-    }
-
-    .admission-strip {
-      display: grid;
-      grid-template-columns: minmax(170px, 0.42fr) minmax(0, 1fr);
-      gap: 14px;
-      align-items: center;
-      padding: 14px 18px;
-      margin: 4px auto 12px;
-      border-left: 6px solid var(--brand);
-    }
-
-    .admission-body {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 14px;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .admission-strip[hidden] {
-      display: none;
-    }
-
-    .admission-copy {
-      min-width: 0;
-    }
-
-    .admission-kicker {
-      margin: 0 0 2px;
-      color: var(--brand-dark);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0;
-    }
-
-    .admission-title {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.35;
-      letter-spacing: 0;
-    }
-
-    .admission-items {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .admission-items li {
-      min-width: 0;
-      padding: 7px 10px;
-      border: 1px solid rgba(185, 28, 28, 0.16);
-      border-radius: var(--radius);
-      background: #fff8ef;
-      color: #4b4037;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .admission-qr {
-      display: grid;
-      grid-template-columns: 74px minmax(92px, auto);
-      gap: 9px;
-      align-items: center;
-      margin: 0;
-      padding-left: 12px;
-      border-left: 1px solid var(--line);
-    }
-
-    .admission-qr img {
-      width: 74px;
-      height: 74px;
-      object-fit: contain;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
-    }
-
-    .admission-qr figcaption {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .admission-qr strong {
-      display: block;
-      color: var(--text);
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      padding: 14px;
-      margin: 12px auto 18px;
-      backdrop-filter: blur(16px);
-      box-shadow: none;
-    }
-
-    html[data-device="mobile"] .toolbar {
-      border-radius: 0 0 var(--radius) var(--radius);
-    }
-
-    .search-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-wrap {
-      position: relative;
-    }
-
-    .search-wrap input {
-      width: 100%;
-      height: 48px;
-      padding: 0 48px 0 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
-      color: var(--text);
-      outline: none;
-      box-shadow: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-wrap input:focus {
-      border-color: rgba(185, 28, 28, 0.6);
-      box-shadow: none;
-    }
-
-    .search-icon {
-      position: absolute;
-      top: 50%;
-      right: 14px;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-weight: 800;
-      pointer-events: none;
-    }
-
-    .clear-btn,
-    .filter-btn,
-    .action-btn {
-      min-height: 38px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 0.18s, border-color 0.18s, background 0.18s;
-    }
-
-    .clear-btn {
-      padding: 0 14px;
-      white-space: nowrap;
-    }
-
-    .clear-btn:hover,
-    .filter-btn:hover,
-    .action-btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(185, 28, 28, 0.45);
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .filter-btn {
-      padding: 7px 12px;
-      color: var(--muted);
-    }
-
-    .filter-btn.active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-      padding-bottom: 34px;
-      min-width: 0;
-    }
-
-    .side-rail {
-      position: sticky;
-      top: var(--side-rail-sticky-top);
-      display: grid;
-      gap: 12px;
-      max-height: calc(100vh - var(--side-rail-sticky-top) - 18px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      scrollbar-width: none;
-      min-width: 0;
-    }
-
-    .side-rail::-webkit-scrollbar {
-      display: none;
-    }
-
-    .category-nav {
-      padding: 12px;
-      box-shadow: none;
-    }
-
-    .category-nav h2,
-    .updated-panel h2,
-    .developing-panel h2 {
-      margin: 4px 6px 10px;
-      font-size: 15px;
-      color: var(--muted);
-      letter-spacing: 0;
-    }
-
-    .category-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-      min-height: 38px;
-      padding: 8px 10px;
-      border-radius: var(--radius);
-      border: 0;
-      color: var(--ink);
-      font-size: 14px;
-      font: inherit;
-      text-align: left;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .category-link:hover,
-    .category-link.active {
-      background: #f7e8dc;
-      color: var(--brand-dark);
-    }
-
-    .developing-panel {
-      padding: 12px;
-      box-shadow: none;
-    }
-
-    .updated-panel {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      box-shadow: none;
-    }
-
-    .updated-panel h2 {
-      margin: 0;
-      white-space: nowrap;
-    }
-
-    .updated-time {
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      text-align: right;
-    }
-
-    .developing-list {
-      display: grid;
-      gap: 8px;
-    }
-
-    .developing-link {
-      display: grid;
-      gap: 5px;
-      min-width: 0;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff8ef;
-      color: var(--ink);
-    }
-
-    .developing-link:hover {
-      border-color: rgba(185, 28, 28, 0.35);
-      background: #fff1e4;
-      color: var(--brand-dark);
-    }
-
-    .developing-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .developing-top strong {
-      min-width: 0;
-      font-size: 14px;
-      line-height: 1.35;
-    }
-
-    .developing-top em {
-      flex: 0 0 auto;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #efe4d7;
-      color: var(--muted);
-      font-size: 12px;
-      font-style: normal;
-    }
-
-    .developing-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 22px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: #efe4d7;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .section {
-      scroll-margin-top: 128px;
-      margin-bottom: 26px;
-    }
-
+      --bg:#f5f6f9; --paper:#fff; --ink:#20212b; --muted:#565c69;
+      --red:#a32140; --green:#00665b; --line:#dfe1e8; --soft:#f1f2f6; --tint:#fbe8ec;
+      --glass:#ffffffeb; --toolbar-height:7rem;
+      --toolbar-top:env(safe-area-inset-top,0px);
+      --section-top:calc(var(--toolbar-top) + var(--toolbar-height));
+      --top:calc(var(--section-top) + 14px);
+      --tag-auth:#eee8ff; --tag-auth-ink:#512e94;
+      --tag-campus:#deedff; --tag-campus-ink:#174f88;
+      --tag-library:#dcf4ed; --tag-library-ink:#116151;
+      --tag-important:#fff0cb; --tag-important-ink:#77480a;
+      --tag-external:#fce6f0; --tag-external-ink:#8b2e5d;
+      --tag-popular:#f2e9df; --tag-popular-ink:#664b30;
+      --retired-card:#f3f4f5; --retired-chip:#e6e8eb; --retired-ink:#49525d; --retired-line:#cbd0d6;
+      --address-bg:#eaf2ff; --address-ink:#214e85; --address-line:#b9d0ef;
+      --vpn-bg:#ecf6f2; --vpn-line:#accfc4;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#16171e; --paper:#21222b; --ink:#f6f4f6; --muted:#bcbeca;
+      --red:#ff9eb1; --green:#7cddca; --line:#424450; --soft:#30323e; --tint:#4b2535;
+      --glass:#21222bf2;
+      --tag-auth:#372a54; --tag-auth-ink:#ded0ff;
+      --tag-campus:#223955; --tag-campus-ink:#bfdcff;
+      --tag-library:#1c3d38; --tag-library-ink:#ade9d7;
+      --tag-important:#4c381d; --tag-important-ink:#ffdc94;
+      --tag-external:#472b42; --tag-external-ink:#ffc5e0;
+      --tag-popular:#44372b; --tag-popular-ink:#f1d5b6;
+      --retired-card:#282a31; --retired-chip:#363941; --retired-ink:#d1d5dc; --retired-line:#545a65;
+      --address-bg:#203450; --address-ink:#b9d9ff; --address-line:#436080;
+      --vpn-bg:#1d3836; --vpn-line:#437370;
+    }
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    html{scroll-padding-top:var(--top)}
+    body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+    body:has(dialog[open]){overflow:hidden}
+    h1,h2,h3,p,figure{margin:0}
+    h2{font-size:1.2rem}
+    a{color:var(--red);text-underline-offset:3px}
+    button,input,select{font:inherit;color:inherit;min-width:0}
+    button,summary,select{cursor:pointer}
+    button,select{background:none;border:0;border-radius:12px;min-height:44px;padding:0 12px}
+    button:active{background:var(--tint)}
+    :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .shell{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+    .mast,.brand,.mast nav,.meta,.search-row,.search-wrap,.filters,.mobile-tools,.category-link,.card-top,.dialog-head,.developing-top,#saved{display:flex;align-items:center;gap:10px}
+    .mast,.category-link,.dialog-head,.developing-top{justify-content:space-between}
+    .mast{min-height:62px;flex-wrap:wrap}
+    .brand{font-size:1.12rem;letter-spacing:-.035em;white-space:nowrap}
+    .mast button{font-size:.92rem;padding:0 9px}
+    .hero{padding:8px 0 12px;border-bottom:1px solid var(--line)}
+    .heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px}
+    #pageKicker{margin-top:14px;color:var(--red);font-size:.74rem;font-weight:700;letter-spacing:.14em}
+    h1{font-size:clamp(1.75rem,3.2vw,2.15rem);line-height:1.25;letter-spacing:-.03em;margin:0}
+    h1 small{font-size:.5em;font-weight:550;white-space:nowrap}
+    .meta{color:var(--muted);font-size:.88rem;flex-wrap:wrap;gap:4px 15px}
+
+    #domainBanner{display:flex;justify-content:space-between;align-items:start;font-size:.84rem;color:var(--muted);padding-left:8px}
+    #domainBanner summary,#domainBanner label{min-height:44px;line-height:44px}
+    #domainBannerClose,[data-close]{font-size:1.45rem;min-width:44px}
+    .toolbar{position:sticky;top:0;z-index:3;border:1px solid var(--line);border-radius:21px;padding:12px;background:var(--paper);box-shadow:0 6px 22px #2523310b,inset 0 1px #ffffff55;margin-block:14px 22px}
+    header:has(#domainBanner:not([hidden]))+.toolbar{margin-top:0}
+    @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.toolbar{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}}
+    .search-wrap{flex:1;min-width:0;padding:0 14px;color:var(--muted);background:var(--soft);border:1px solid transparent;border-radius:14px}
+    .search-wrap:focus-within{border-color:var(--red);box-shadow:0 0 0 2px var(--tint)}
+    #searchInput{flex:1;height:46px;border:none;background:none;outline:none;color:var(--ink);padding:0}
+    input::placeholder{color:var(--muted);opacity:1}
+    kbd{border:1px solid var(--line);padding:0 8px;border-radius:6px;background:var(--paper)}
+
+    #saved{border:1px solid var(--line);gap:6px}
+    #saved[aria-pressed=true],.filter-btn.active{background:var(--red);color:var(--paper);border-color:var(--red)}
+
+    .filters{gap:4px;flex-wrap:wrap;margin-top:8px}
+    .filter-btn{border-radius:24px;min-height:36px;font-size:.92rem;padding:0 16px}
+    .mobile-tools{display:none}
+    .layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:30px;align-items:start}
+    .side-rail{position:sticky;top:var(--top);max-height:calc(100dvh - var(--top) - 12px);overflow:auto;scrollbar-width:thin;padding:4px}
+    .side-rail h2{font-size:.92rem;padding:3px 12px 12px;color:var(--muted)}
+    .category-link{width:100%;text-align:left;min-height:46px;margin-bottom:2px}
+    .category-link.active{background:var(--tint);color:var(--red);font-weight:700}
+    .count,#updatedPanel,.section-summary,.category-meta{font-size:.84rem;color:var(--muted)}
+    #updatedPanel{padding:18px 10px;border-top:1px solid var(--line);margin-top:16px}
+    .section+.section,.note-box{margin-top:32px}
     .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin: 0 0 12px;
-      padding: 0 2px;
+      position:sticky;
+      top:var(--section-top);
+      z-index:2;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:baseline;
+      gap:0 10px;
+      margin:0 0 8px;
+      padding:7px 10px;
+      background:var(--bg);
+      border-bottom:1px solid var(--line);
     }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 24px;
-      line-height: 1.25;
-      letter-spacing: 0;
+    .section-count {
+      color:var(--muted);
+      font-size:.82rem;
+      font-variant-numeric:tabular-nums;
     }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: right;
+    .section-summary {
+      margin:-2px 10px 9px;
+      line-height:1.4;
     }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .site-card {
-      min-width: 0;
-      max-width: 100%;
-      padding: 16px;
-      box-shadow: none;
-      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
-    }
-
-    .site-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(185, 28, 28, 0.36);
-      box-shadow: 0 12px 30px rgba(50, 35, 24, 0.09);
-    }
-
-    .card-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-    }
-
-    .card-top > .badge {
-      justify-self: start;
-    }
-
-    .category-meta {
-      justify-self: start;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .category-meta strong {
-      color: var(--brand-dark);
-      font-weight: 700;
-    }
-
-    .site-card h3 {
-      margin: 0;
-      font-size: 18px;
-      line-height: 1.35;
-      letter-spacing: 0;
-    }
-
-    .url {
-      display: block;
-      max-width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--blue);
-      border-radius: var(--radius);
-      background: #eff6ff;
-      color: var(--blue);
-      font-family: "Consolas", "Cascadia Mono", "Microsoft YaHei", monospace;
-      font-size: 16px;
-      line-height: 1.45;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-      transition: border-color 0.18s, background 0.18s, color 0.18s;
-    }
-
-    .url:hover {
-      border-color: #93c5fd;
-      background: #dbeafe;
-      color: #1d4e89;
-    }
-
-    .url-list {
-      display: grid;
-      gap: 7px;
-      margin-top: 8px;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
+    .section-head h2{font-size:1.3rem}
+    .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px}
+    .search-row{grid-column:1/-1}
+    #density{align-self:end;margin-top:5px;font-size:.91rem}
+    #density[aria-pressed=true]{color:var(--red);background:var(--tint);font-weight:650}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+    .site-card,.empty-state,.note-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 17px 5px}
+    .site-card{display:flex;flex-direction:column;min-width:0}
+    .card-top{justify-content:space-between;align-items:flex-start}
+    .identity{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:8px 0}
+    h3{font-size:1.09rem;line-height:1.5}
+    h3 a{color:inherit;text-decoration:none;padding-block:9px}
+    .card-action,.desc-toggle{min-width:44px;padding:0 3px;color:var(--muted);font-size:.89rem;flex:none}
+    .favorite[aria-pressed=true]{color:var(--red);font-weight:650}
+    .badges{display:flex;flex-wrap:wrap;gap:4px}
+    .badges:empty{display:none}
     .badge {
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12px;
-      line-height: 1.3;
-      background: #efe8de;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .badge.important {
-      background: #fff0c2;
-      color: #8a4f00;
-    }
-
-    .badge.auth {
-      background: #ede9fe;
-      color: #5b21b6;
-    }
-
-    .badge.campus {
-      background: #dbeafe;
-      color: #1d4e89;
-    }
-
-    .badge.external {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .badge.library {
-      background: #e0f2fe;
-      color: #075985;
-    }
-
-    .badge.retired {
-      background: #e5e7eb;
-      color: #4b5563;
-    }
-
-    .desc {
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-      text-indent: 2em;
-    }
-
-    .desc-toggle {
-      display: none;
-      margin: 4px 0 0 auto;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--blue);
-      font: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-
-    .action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 0 11px;
-      font-size: 13px;
-      min-width: 0;
-    }
-
-    .action-btn.primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #fff;
-    }
-
-    .action-btn.webvpn {
-      border-color: rgba(42, 91, 131, 0.34);
-      background: #edf5fb;
-      color: #214f73;
-      font-weight: 700;
-    }
-
-    .action-btn.webvpn:hover {
-      border-color: rgba(42, 91, 131, 0.62);
-      background: #e1eef8;
-    }
-
-    .action-btn[disabled] {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .empty-state,
-    .note-box {
-      padding: 20px;
-      color: var(--muted);
-      box-shadow: none;
-    }
-
-    .note-box {
-      margin-top: 10px;
-      border-left: 5px solid var(--gold);
-    }
-
-    .note-box h2 {
-      margin: 0 0 8px;
-      color: var(--text);
-      font-size: 20px;
-      letter-spacing: 0;
-    }
-
-    .note-box p {
-      margin: 0;
-      text-indent: 2em;
-    }
-
-    .note-box p + p {
-      margin-top: 8px;
-    }
-
-    .site-footer {
-      width: 100%;
-      margin: 0;
-      padding: 18px 16px;
-      background: var(--ink);
-      color: #f6eadb;
-      font-size: 14px;
-      text-align: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      white-space: pre-line;
-    }
-
-    .footer-copyright {
-      margin-bottom: 6px;
-      color: #fff7eb;
-      font-weight: 600;
-      white-space: normal;
-    }
-
-    .site-footer a {
-      color: #ffd58a;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .site-footer a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 14px;
-      margin-top: 6px;
-      white-space: normal;
-    }
-
-    .footer-visits {
-      width: fit-content;
-      margin: 12px auto 0;
-      padding-top: 9px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e8ddcf;
-      font-size: 13px;
-      white-space: normal;
-    }
-
-    .footer-visits strong {
-      margin: 0 4px;
-      color: #ffd58a;
-      font-size: 15px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .domain-banner {
-      width: 100%;
-      background: var(--ink);
-      color: #f8f1e8;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .domain-banner[hidden] {
-      display: none;
-    }
-
-    .domain-banner-inner {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      justify-content: space-between;
-      width: min(1200px, calc(100% - 32px));
-      min-height: 42px;
-      margin: 0 auto;
-      padding: 6px 0;
-    }
-
-    .domain-banner-message {
-      min-width: 0;
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .domain-banner-title {
-      margin-right: 8px;
-      color: #ffd58a;
-      font-weight: 800;
-    }
-
-    .domain-banner-link {
-      color: #ffd58a;
-      font-weight: 800;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-    }
-
-    .domain-banner-controls {
-      display: flex;
-      flex: 0 0 auto;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .domain-banner-choice {
-      display: inline-flex;
-      gap: 6px;
-      align-items: center;
-      color: #f8f1e8;
-      font-size: 13px;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .domain-banner-choice input {
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      accent-color: var(--brand);
-    }
-
-    .domain-banner-close {
-      display: inline-grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 50%;
-      background: transparent;
-      color: #fff;
-      font-size: 22px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .domain-banner-close:hover {
-      border-color: #ffd58a;
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffd58a;
-    }
-
-    .domain-banner-link:focus-visible,
-    .domain-banner-choice input:focus-visible,
-    .domain-banner-close:focus-visible {
-      outline: 3px solid rgba(255, 213, 138, 0.45);
-      outline-offset: 2px;
-    }
-
-    /* Legacy domain modal, retained for possible future reactivation.
-    body.domain-notice-open {
-      overflow: hidden;
-    }
-
-    .domain-notice-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: rgba(34, 31, 31, 0.58);
-    }
-
-    .domain-notice-backdrop[hidden] {
-      display: none;
-    }
-
-    .domain-notice-dialog {
-      width: min(520px, 100%);
-      max-height: calc(100vh - 48px);
-      overflow-y: auto;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-top: 5px solid var(--brand);
-      border-radius: var(--radius);
-      background: var(--panel);
-      box-shadow: 0 24px 72px rgba(34, 31, 31, 0.28);
-    }
-
-    .domain-notice-eyebrow {
-      margin: 0 0 6px;
-      color: var(--brand-dark);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .domain-notice-dialog h2 {
-      margin: 0 0 10px;
-      font-size: 22px;
-      line-height: 1.35;
-    }
-
-    .domain-notice-dialog p {
-      margin: 0;
-      color: var(--muted);
-      white-space: pre-line;
-    }
-
-    .domain-notice-url {
-      display: block;
-      margin: 16px 0;
-      padding: 10px 12px;
-      overflow-wrap: anywhere;
-      border-left: 4px solid var(--blue);
-      border-radius: 4px;
-      background: #edf5ff;
-      color: var(--blue);
-      font-family: Consolas, "SFMono-Regular", monospace;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .domain-notice-choice {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      width: fit-content;
-      margin: 4px 0 18px;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .domain-notice-choice input {
-      width: 18px;
-      height: 18px;
-      margin: 0;
-      accent-color: var(--brand);
-    }
-
-    .domain-notice-actions {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-      gap: 10px;
-    }
-
-    .domain-notice-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 9px 14px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fff;
-      color: var(--text);
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .domain-notice-button.primary {
-      border-color: var(--brand);
-      background: var(--brand);
-      color: #fff;
-    }
-
-    .domain-notice-button:hover {
-      border-color: #cfc3b7;
-      background: #f8f4ef;
-    }
-
-    .domain-notice-button.primary:hover {
-      border-color: var(--brand-dark);
-      background: var(--brand-dark);
-    }
-
-    .domain-notice-button:focus-visible,
-    .domain-notice-choice input:focus-visible {
-      outline: 3px solid rgba(37, 99, 168, 0.3);
-      outline-offset: 2px;
-    }
-    */
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      z-index: 30;
-      transform: translate(-50%, 16px);
-      padding: 10px 14px;
-      border-radius: var(--radius);
-      background: var(--ink);
-      color: #fff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      box-shadow: var(--shadow);
-      font-size: 14px;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    mark {
-      padding: 0 2px;
-      border-radius: 3px;
-      background: #fde68a;
-      color: inherit;
-    }
-
-    @media (max-width: 940px) {
-      .hero-grid,
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .admission-strip {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .admission-items {
-        grid-template-columns: 1fr;
-      }
-
-      .admission-qr {
-        grid-template-columns: 64px minmax(0, 1fr);
-        padding-left: 0;
-        padding-top: 10px;
-        border-left: 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .admission-qr img {
-        width: 64px;
-        height: 64px;
-      }
-
-      .side-rail {
-        position: static;
-        max-height: none;
-        overflow: visible;
-        overscroll-behavior: auto;
-      }
-
-      .category-nav .nav-list {
-        display: flex;
-        gap: 8px;
-        overflow-x: auto;
-        padding-bottom: 2px;
-      }
-
-      .category-link {
-        flex: 0 0 auto;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 620px) {
-      html,
-      body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-      }
-
-      body {
-        background: var(--bg);
-      }
-
-      .domain-banner {
-        width: auto;
-        margin: 10px 18px 0;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: var(--radius);
-      }
-
-      .shell {
-        width: auto !important;
-        max-width: none !important;
-        min-width: 0;
-        margin-left: 18px !important;
-        margin-right: 18px !important;
-      }
-
-      .hero {
-        padding-top: 10px;
-      }
-
-      .hero-main {
-        padding: 20px 16px;
-      }
-
-      .notice {
-        padding: 16px;
-      }
-
-      .notice-legend li {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
-
-      .toolbar {
-        position: static;
-        padding: 12px;
-        margin: 10px auto 14px;
-        overflow: hidden;
-      }
-
-      .hero-grid,
-      .layout,
-      .cards,
-      .site-card,
-      .card-top,
-      .url-list,
-      .actions,
-      .note-box,
-      .category-nav,
-      .updated-panel,
-      .developing-panel,
-      .side-rail {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-      }
-
-      .search-row {
-        grid-template-columns: 1fr;
-      }
-
-      .clear-btn {
-        width: 100%;
-      }
-
-      .section-head {
-        align-items: start;
-        flex-direction: column;
-      }
-
-      .section-head p {
-        text-align: left;
-      }
-
-      .card-top {
-        grid-template-columns: 1fr;
-      }
-
-      .cards {
-        gap: 10px;
-      }
-
-      .site-card {
-        padding: 14px;
-      }
-
-      .actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .action-btn {
-        min-width: 0;
-        padding: 0 8px;
-        width: 100%;
-        white-space: nowrap;
-      }
-
-      .filters {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 2px;
-        scrollbar-width: none;
-      }
-
-      .filters::-webkit-scrollbar,
-      .category-nav .nav-list::-webkit-scrollbar {
-        display: none;
-      }
-
-      .filter-btn {
-        flex: 0 0 auto;
-      }
-
-      .category-nav .nav-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-        max-width: 100%;
-        overflow: visible;
-      }
-
-      .category-link {
-        width: 100%;
-        min-height: 34px;
-        padding: 7px 8px;
-        font-size: 12px;
-        line-height: 1.25;
-        background: #fffaf5;
-        border: 1px solid var(--line);
-      }
-
-      .stat {
-        padding: 11px 12px;
-      }
-
-      .site-footer {
-        padding-bottom: calc(18px + env(safe-area-inset-bottom));
-      }
-
-      .domain-banner-inner {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 3px 10px;
-        align-items: center;
-        width: auto;
-        margin: 0;
-        padding: 8px 12px;
-      }
-
-      .domain-banner-message {
-        grid-column: 1 / -1;
-        font-size: 13px;
-        line-height: 1.45;
-      }
-
-      .domain-banner-title {
-        display: inline;
-        margin: 0 6px 0 0;
-      }
-
-      .domain-banner-controls {
-        grid-column: 1 / -1;
-        gap: 8px;
-        justify-self: end;
-      }
-
-      .domain-banner-choice {
-        font-size: 12px;
-      }
-
-      /* Legacy domain modal mobile styles.
-      .domain-notice-backdrop {
-        align-items: end;
-        padding: 16px;
-        padding-bottom: calc(16px + env(safe-area-inset-bottom));
-      }
-
-      .domain-notice-dialog {
-        max-height: calc(100vh - 32px - env(safe-area-inset-bottom));
-        padding: 20px 18px;
-      }
-
-      .domain-notice-actions {
-        grid-template-columns: 1fr;
-      }
-
-      .domain-notice-button.primary {
-        grid-row: 1;
-      }
-      */
-    }
-
-    @media (max-width: 390px) {
-      .actions {
-        grid-template-columns: 1fr;
-      }
-
-      .url {
-        font-size: 15px;
-      }
-    }
-
-    html[data-device="mobile"] h1 {
-      font-size: 32px;
-      white-space: nowrap;
-    }
-
-    html[data-device="mobile"],
-    html[data-device="mobile"] body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-    html[data-device="mobile"] .shell {
-      width: auto !important;
-      max-width: none !important;
-      min-width: 0;
-      margin-left: 18px !important;
-      margin-right: 18px !important;
-    }
-
-    html[data-device="mobile"] .hero-grid,
-    html[data-device="mobile"] .layout,
-    html[data-device="mobile"] .cards,
-    html[data-device="mobile"] .site-card,
-    html[data-device="mobile"] .admission-strip,
-    html[data-device="mobile"] .toolbar,
-    html[data-device="mobile"] .category-nav,
-    html[data-device="mobile"] .updated-panel,
-    html[data-device="mobile"] .developing-panel,
-    html[data-device="mobile"] .side-rail,
-    html[data-device="mobile"] .note-box {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-    }
-
-    html[data-device="mobile"] .layout,
-    html[data-device="mobile"] .hero-grid,
-    html[data-device="mobile"] .cards,
-    html[data-device="mobile"] .admission-strip {
-      grid-template-columns: 1fr;
-    }
-
-    html[data-device="mobile"] .category-nav {
-      position: static;
-    }
-
-    html[data-device="mobile"] .category-nav .nav-list,
-    html[data-device="mobile"] .filters {
-      display: flex;
-      max-width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    html[data-device="mobile"] .category-nav .nav-list::-webkit-scrollbar,
-    html[data-device="mobile"] .filters::-webkit-scrollbar {
-      display: none;
-    }
-
-    html[data-device="mobile"] .category-link,
-    html[data-device="mobile"] .filter-btn {
-      flex: 0 0 auto;
-    }
-
-    html[data-device="mobile"] .actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      width: 100%;
-      max-width: 100%;
-    }
-
-    html[data-device="mobile"] .action-btn {
-      width: 100%;
-      min-width: 0;
-      white-space: nowrap;
-    }
-
-    html[data-device="mobile"] .hero {
-      padding: 8px 0 8px;
-    }
-
-    html[data-device="mobile"] .hero-main {
-      padding: 18px 14px 14px;
-    }
-
-    html[data-device="mobile"] .kicker {
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-
-    html[data-device="mobile"] .lead {
-      margin-top: 10px;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    html[data-device="mobile"] .stats {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 14px;
-    }
-
-    html[data-device="mobile"] .stat {
-      padding: 8px 6px;
-      text-align: center;
-    }
-
-    html[data-device="mobile"] .stat strong {
-      font-size: 18px;
-    }
-
-    html[data-device="mobile"] .stat span {
-      font-size: 11px;
-    }
-
-    html[data-device="mobile"] .notice {
-      padding: 13px;
-      gap: 10px;
-    }
-
-    html[data-device="mobile"] .mobile-collapse-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 32px;
-      cursor: pointer;
-    }
-
-    html[data-device="mobile"] .collapse-indicator {
-      display: inline-flex;
-      flex: 0 0 auto;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border: 1px solid currentColor;
-      border-radius: 50%;
-      font-size: 16px;
-      line-height: 1;
-      opacity: 0.72;
-      transition: transform 0.18s ease;
-    }
-
-    html[data-device="mobile"] .mobile-collapsible.is-expanded .collapse-indicator {
-      transform: rotate(45deg);
-    }
-
-    html[data-device="mobile"] .mobile-collapsible:not(.is-expanded) .collapsible-body {
-      display: none;
-    }
-
-    html[data-device="mobile"] .admission-toggle .admission-copy {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 4px 9px;
-    }
-
-    html[data-device="mobile"] .admission-toggle .admission-kicker,
-    html[data-device="mobile"] .admission-toggle .admission-title {
-      margin: 0;
-    }
-
-    html[data-device="mobile"] .admission-body {
-      grid-template-columns: 1fr;
-      gap: 10px;
-      padding-top: 10px;
-    }
-
-    html[data-device="mobile"] .notice h2 {
-      font-size: 17px;
-    }
-
-    html[data-device="mobile"] .notice p {
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    html[data-device="mobile"] .notice-legend {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    html[data-device="mobile"] .notice-legend li {
-      border-top: 0;
-      padding: 7px;
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    html[data-device="mobile"] .notice-legend strong,
-    html[data-device="mobile"] .notice-legend span {
-      font-size: 12px;
-      line-height: 1.35;
-    }
-
-    html[data-device="mobile"] .toolbar {
-      padding: 10px;
-      margin: 8px auto 10px;
-    }
-
-    html[data-device="mobile"] .search-wrap input {
-      height: 42px;
-      padding-left: 12px;
-    }
-
-    html[data-device="mobile"] .clear-btn {
-      min-height: 34px;
-    }
-
-    html[data-device="mobile"] .filters {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      overflow: visible;
-      padding-bottom: 0;
-    }
-
-    html[data-device="mobile"] .filter-btn {
-      width: 100%;
-      min-height: 32px;
-      padding: 5px 4px;
-      font-size: 12px;
-      white-space: normal;
-      line-height: 1.25;
-    }
-
-    html[data-device="mobile"] .layout {
-      gap: 10px;
-      padding-bottom: 18px;
-    }
-
-    html[data-device="mobile"] .side-rail {
-      position: static;
-      gap: 10px;
-    }
-
-    html[data-device="mobile"] .category-nav,
-    html[data-device="mobile"] .updated-panel,
-    html[data-device="mobile"] .developing-panel {
-      padding: 10px;
-      box-shadow: none;
-    }
-
-    html[data-device="mobile"] .category-nav h2,
-    html[data-device="mobile"] .updated-panel h2,
-    html[data-device="mobile"] .developing-panel h2 {
-      margin: 0 0 8px;
-      font-size: 13px;
-    }
-
-    html[data-device="mobile"] .updated-panel h2 {
-      margin: 0;
-    }
-
-    html[data-device="mobile"] .category-nav .nav-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      overflow: visible;
-      padding-bottom: 0;
-    }
-
-    html[data-device="mobile"] .category-link {
-      width: 100%;
-      min-height: 34px;
-      padding: 7px 8px;
-      font-size: 12px;
-      line-height: 1.25;
-      background: #fffaf5;
-      border: 1px solid var(--line);
-    }
-
-    html[data-device="mobile"] .category-link.active {
-      border-color: var(--brand-dark);
-      background: var(--brand);
-      color: #fff;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-      font-weight: 700;
-    }
-
-    html[data-device="mobile"] .category-link.active .count {
-      background: #fff;
-      color: var(--brand-dark);
-    }
-
-    html[data-device="mobile"] .count {
-      min-width: 22px;
-      height: 20px;
-      padding: 0 5px;
-      font-size: 11px;
-    }
-
-    html[data-device="mobile"] .section {
-      scroll-margin-top: 12px;
-      margin-bottom: 14px;
-    }
-
-    html[data-device="mobile"] .section-head {
-      gap: 2px;
-      margin-bottom: 7px;
-    }
-
-    html[data-device="mobile"] .section-head h2 {
-      font-size: 20px;
-    }
-
-    html[data-device="mobile"] .section-head p {
-      font-size: 12px;
-    }
-
-    html[data-device="mobile"] .cards {
-      gap: 8px;
-    }
-
-    html[data-device="mobile"] .site-card {
-      width: 100%;
-      margin: 0 auto;
-      padding: 12px 13px;
-      border-radius: 8px;
-    }
-
-    html[data-device="mobile"] .site-card:hover {
-      transform: none;
-      box-shadow: none;
-    }
-
-    html[data-device="mobile"] .card-top {
-      gap: 6px;
-    }
-
-    html[data-device="mobile"] .site-card h3 {
-      font-size: 17px;
-      line-height: 1.25;
-    }
-
-    html[data-device="mobile"] .url-list {
-      gap: 4px;
-      margin-top: 5px;
-      width: calc(100% - 10px);
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    html[data-device="mobile"] .url {
-      padding: 5px 7px;
-      border-left-width: 3px;
-      font-size: 13px;
-      line-height: 1.35;
-      border-radius: 7px;
-    }
-
-    html[data-device="mobile"] .badges {
-      gap: 4px;
-      margin-top: 7px;
-    }
-
-    html[data-device="mobile"] .badge {
-      min-height: 20px;
-      padding: 1px 6px;
-      font-size: 11px;
-    }
-
-    html[data-device="mobile"] .category-meta {
-      font-size: 12px;
-      margin-top: -2px;
-    }
-
-    html[data-device="mobile"] .desc {
-      margin-top: 8px;
-      font-size: 13px;
-      line-height: 1.5;
-      padding: 0 3px;
-    }
-
-    html[data-device="mobile"] .site-card.has-desc-overflow:not(.desc-expanded) .desc {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    html[data-device="mobile"] .site-card.has-desc-overflow .desc-toggle {
-      display: block;
-    }
-
-    html[data-device="mobile"] .actions {
-      gap: 6px;
-      margin-top: 9px;
-      width: calc(100% - 10px);
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    html[data-device="mobile"] .action-btn {
-      min-height: 32px;
-      padding: 0 6px;
-      font-size: 12px;
-      border-radius: 7px;
-    }
-
-    html[data-device="mobile"] .action-btn.webvpn {
-      grid-column: 1 / -1;
-    }
-
-    html[data-device="mobile"] .note-box {
-      padding: 14px;
-    }
-
-    html[data-device="mobile"] .note-box h2 {
-      font-size: 18px;
-    }
-
-    html[data-device="mobile"] .note-box p {
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    html[data-device="mobile"] .site-footer {
-      margin-top: 4px;
-      padding-top: 14px;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom));
-      font-size: 13px;
-    }
-
-    @media (max-width: 390px) {
-      html[data-device="mobile"] .filters {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      html[data-device="mobile"] .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      html[data-device="mobile"] .notice-legend {
-        grid-template-columns: 1fr;
-      }
-
-      html[data-device="mobile"] .actions {
-        grid-template-columns: 1fr;
-      }
-
-      html[data-device="mobile"] .shell {
-        margin-left: 14px !important;
-        margin-right: 14px !important;
-      }
-    }
-
-    html[data-device="mobile"] .lead,
-    html[data-device="mobile"] .notice p,
-    html[data-device="mobile"] .desc,
-    html[data-device="mobile"] .note-box p {
-      text-indent: 2em;
-    }
-
-    html[data-device="tablet"] .cards {
-      grid-template-columns: 1fr;
+      font-size:.79rem;
+      font-weight:550;
+      color:var(--badge-ink,var(--muted));
+      background:var(--badge-bg,var(--soft));
+      border:1px solid transparent;
+      border-radius:6px;
+      padding:1px 6px;
+    }
+    .badge:is(.auth,[data-tag="auth"]) { --badge-bg:var(--tag-auth); --badge-ink:var(--tag-auth-ink); }
+    .badge:is(.campus,[data-tag="campus"]) { --badge-bg:var(--tag-campus); --badge-ink:var(--tag-campus-ink); }
+    .badge:is(.library,[data-tag="library"]) { --badge-bg:var(--tag-library); --badge-ink:var(--tag-library-ink); }
+    .badge:is(.important,[data-tag="important"]) { --badge-bg:var(--tag-important); --badge-ink:var(--tag-important-ink); }
+    .badge:is(.external,[data-tag="external"]) { --badge-bg:var(--tag-external); --badge-ink:var(--tag-external-ink); }
+    .badge:is(.popular,[data-tag="popular"]) { --badge-bg:var(--tag-popular); --badge-ink:var(--tag-popular-ink); }
+    .badge:is(.retired,[data-tag="retired"]) {
+      --badge-bg:var(--retired-chip);
+      --badge-ink:var(--retired-ink);
+      border-color:var(--retired-line);
+    }
+    .site-card.is-retired {
+      --paper:var(--retired-card);
+      --address-bg:var(--retired-chip);
+      --address-ink:var(--retired-ink);
+      --address-line:var(--retired-line);
+      --red:var(--retired-ink);
+      background:var(--retired-card);
+    }
+    .site-card.is-retired .badge { --badge-bg:var(--retired-chip); --badge-ink:var(--retired-ink); }
+    .site-card.is-retired .entry-action.open-site { color:var(--retired-ink); }
+    .site-card.is-retired .entry-action.open-site::before {
+      background:var(--retired-chip);
+      border-color:var(--retired-line);
+    }
+    .section.is-retired .cards { background:var(--retired-card); border-color:var(--retired-line); }
+    .section.is-retired .section-head { color:var(--retired-ink); }
+    .description{display:flex;align-items:flex-start;gap:6px;margin-bottom:7px}
+    .description:has(.desc:empty){display:none}
+    .desc{flex:1;min-width:0;font-size:.94rem;color:var(--muted);line-height:1.65}
+    .desc p{text-indent:2em}
+    .desc p:empty::before{content:"\00a0"}
+    .compact .site-card:not(.desc-expanded) .desc p:first-child{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+    .compact .site-card:not(.desc-expanded) .desc p:not(:first-child){display:none}
+    .desc-toggle{margin:-9px 0;color:var(--red)}
+    .entries { display:grid; gap:10px; margin-top:auto; }
+    .site-card:has(.entry-actions) { padding-bottom:9px; }
+    .entry { display:grid; min-width:0; gap:2px; }
+    .entry + .entry { padding-top:8px; border-top:1px dashed var(--line); }
+    .entry .url {
+      display:block;
+      padding:6px 10px;
+      border:1px solid var(--address-line);
+      border-inline-start:4px solid var(--address-ink);
+      border-radius:8px;
+      background:var(--address-bg);
+      color:var(--address-ink);
+      font:600 .96rem/1.45 ui-monospace,Consolas,"Microsoft YaHei",monospace;
+      overflow-wrap:anywhere;
+      text-decoration:none;
+      user-select:text;
+    }
+    .entry .url.is-name { font-family:inherit; }
+    .entry .url:is(:hover,:active) {
+      color:var(--address-ink);
+      border-color:var(--address-ink);
+      text-decoration:underline;
+    }
+    .entry-actions { display:flex; flex-wrap:wrap; align-items:center; column-gap:6px; }
+    .entry-action {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      isolation:isolate;
+      min-height:44px;
+      min-width:44px;
+      padding-inline:10px;
+      color:var(--ink);
+      font-size:.85rem;
+      font-weight:650;
+      text-decoration:none;
+    }
+    .entry-action::before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      inset:5px 0;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:var(--paper);
+    }
+    .entry-action.open-site { color:var(--paper); }
+    .entry-action.open-site::before { background:var(--red); border-color:var(--red); }
+    .entry-action.webvpn { color:var(--green); }
+    .entry-action.webvpn::before { background:var(--vpn-bg); border-color:var(--vpn-line); }
+    .entry-action:is(:hover,:active) { color:var(--ink); text-decoration:none; background:none; }
+    .entry-action.open-site:is(:hover,:active) { color:var(--paper); }
+    .entry-action.webvpn:is(:hover,:active) { color:var(--green); }
+    .entry-action:is(:hover,:active)::before { border-color:currentColor; box-shadow:inset 0 0 0 1px currentColor; }
+    mark{background:#ffe299;color:#352411;border-radius:3px}
+    .note-box,.empty-state{padding:22px}
+    .note-box p,dialog p{margin:12px 0;white-space:pre-line;color:var(--muted)}
+    .site-footer{text-align:center;color:var(--muted);font-size:.88rem;padding:36px 18px calc(36px + env(safe-area-inset-bottom))}
+    .footer-links a{display:inline-block;padding:12px}
+    dialog {
+      width:min(42rem,calc(100% - 28px));
+      max-height:min(85vh,50rem);
+      max-height:min(85dvh,50rem);
+      overflow:auto;
+      overscroll-behavior:contain;
+      padding:0;
+      border:1px solid var(--line);
+      border-radius:24px;
+      color:var(--ink);
+      background:var(--paper);
+      box-shadow:0 24px 100px #0003;
+    }
+    dialog::backdrop { background:#13152480; }
+    .dialog-head {
+      position:sticky;
+      top:0;
+      z-index:1;
+      gap:14px;
+      padding:12px 22px;
+      border-bottom:1px solid var(--line);
+      background:var(--paper);
+    }
+    .dialog-head h2 { font-size:1.16rem; }
+    .dialog-head [data-close] {
+      flex:none;
+      border:1px solid var(--line);
+      border-radius:10px;
+      font-size:.88rem;
+      color:var(--muted);
+    }
+    .dialog-body { padding:18px 22px 24px; display:grid; gap:16px; }
+    .dialog-body p { margin:0; }
+    .sheet-section { display:grid; gap:8px; }
+    .sheet-section + .sheet-section { border-top:1px solid var(--line); padding-top:12px; }
+    .sheet-section h3 { font-size:1rem; }
+    .sheet-meta { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:.78rem; }
+    #noticeLegend { display:grid; gap:8px; list-style:none; padding:0; margin:0; }
+    #noticeLegend li { display:grid; grid-template-columns:minmax(6.25em,auto) minmax(0,1fr); gap:10px; }
+    #noticeLegend .badge { justify-self:start; align-self:start; }
+    .legend-description { color:var(--muted); font-size:.88rem; }
+    #stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr)); gap:6px; }
+    .stat { padding:6px 9px; background:var(--soft); border-radius:9px; font-size:.78rem; color:var(--muted); }
+    .stat strong { display:block; color:var(--red); font-size:1.12rem; }
+    #admissionItems { margin:0; padding:0; list-style:none; counter-reset:tasks; }
+    #admissionItems li { counter-increment:tasks; display:grid; grid-template-columns:auto minmax(0,1fr); gap:9px; align-items:baseline; padding:9px 0; }
+    #admissionItems li + li { border-top:1px solid var(--line); }
+    #admissionItems li::before {
+      content:counter(tasks);
+      display:grid;
+      place-items:center;
+      min-width:1.6em;
+      height:1.6em;
+      border-radius:50%;
+      background:var(--tint);
+      color:var(--red);
+      font-weight:700;
+      font-size:.82rem;
+    }
+    #admissionQrWrap {
+      display:grid;
+      grid-template-columns:minmax(0,110px) minmax(0,1fr);
+      align-items:center;
+      gap:13px;
+      padding:12px;
+      border-radius:12px;
+      background:var(--soft);
+    }
+    #admissionQr { display:block; width:100%; max-width:100%; height:auto; padding:5px; background:white; border-radius:6px; }
+    #admissionQrHint { display:block; color:var(--muted); font-size:.88rem; }
+    #developingPages { display:grid; gap:8px; }
+    .developing-link {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      gap:6px 12px;
+      align-items:center;
+      padding:10px 12px;
+      min-height:44px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      color:var(--ink);
+      text-decoration:none;
+    }
+    .developing-link:hover { background:var(--soft); color:var(--ink); text-decoration:none; }
+    .developing-top { display:grid; gap:3px; justify-content:stretch; }
+    .developing-status { justify-self:start; border-radius:5px; padding:1px 6px; color:var(--muted); background:var(--soft); font-size:.76rem; }
+    .developing-desc { grid-column:1/-1; color:var(--muted); font-size:.88rem; }
+    .developing-open { color:var(--red); font-size:.86rem; font-weight:650; }
+    .toast{position:fixed;z-index:5;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:24px;visibility:hidden;pointer-events:none}
+    .toast.show{visibility:visible}
+    @media(hover:hover){button:hover,summary:hover{background:var(--soft);color:var(--red)}a:hover{text-decoration:underline;color:var(--red)}.site-card:hover{border-color:var(--muted)}}
+    @media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:18px}.cards{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:800px){
+      .shell{width:calc(100% - 28px)}
+      .side-rail,.filters,kbd{display:none}
+      .layout{display:block}
+      .mobile-tools{display:flex;margin-top:6px;gap:6px}
+      .toolbar{padding:8px;border-radius:17px;margin-bottom:17px}
+      .search-row{gap:4px}.search-wrap{padding:0 9px}
+      #searchInput{height:44px}
+      #saved,#clearBtn,#density{font-size:.9rem;padding:0 7px}
+      .section-head { margin-bottom:6px; padding:6px 4px; }
+      .section-head h2 { font-size:1.1rem; }
+      .section-summary { margin:0 4px 8px; font-size:.79rem; }
+      .cards{gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+      .site-card{padding:7px 0 4px;border:0;border-radius:0}
+      .site-card.is-retired { box-shadow:0 0 0 5px var(--retired-card); border-radius:5px; }
+      .section.is-retired .site-card.is-retired { box-shadow:none; }
+      .site-card+.site-card{border-top:1px solid var(--line)}
+      .description{margin-bottom:2px}
+      .mast nav{gap:0;flex-wrap:wrap}.mast button{padding:0 5px;font-size:.85rem}
+      .mast{gap:0 6px;min-height:55px}
+      .brand{font-size:1rem;gap:6px}.brand img{width:26px;height:26px}
+      .meta{font-size:.82rem;gap:2px 10px}
+      .hero{padding:4px 0 10px}
+      h1{font-size:1.52rem}h1 small{font-size:.68em}
+      dialog { margin:auto auto 0; width:100%; max-width:100%; border-radius:22px 22px 0 0; }
+      .dialog-head { padding:9px 16px; }
+      .dialog-body { padding:15px 16px calc(18px + env(safe-area-inset-bottom)); gap:14px; }
+      .site-card { padding-bottom:9px; }
+    }
+    @media(max-width:350px){.mast{padding-top:9px}.mast nav{width:100%;justify-content:space-between}.search-row{gap:0}#saved,#clearBtn{padding-inline:4px}}
+    @media(pointer:coarse){.filter-btn{min-height:44px}}
+    @media(prefers-contrast:more){:root{--muted:var(--ink);--line:var(--ink)}}
+    @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.toolbar{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}.active,[aria-pressed=true]{outline:2px solid currentColor}.site-card,select{border-color:currentColor}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    .hero{position:relative;min-height:110px;display:flex;align-items:center;isolation:isolate}
+    .heading{width:60%;display:block}
+    .meta{margin-top:6px}
+    .skyline{position:absolute;right:0;bottom:0;width:min(37%,390px);color:var(--red);opacity:.85;z-index:-1}
+    .heading #pageKicker{margin:0 0 5px}
+    @media(max-width:680px){
+      .hero{min-height:0;padding:0 0 9px}
+      .heading{width:100%}
+      .heading #pageKicker{display:none}
+      .meta{width:55%;gap:1px 9px;min-height:40px;align-content:center}
+      .skyline{width:43%;max-height:44px}
+    }
+    @media(min-width:681px){.hero{min-height:clamp(108px,10vw,135px)}}
+    .mast nav{flex-wrap:wrap}
+    .description:has(.desc-toggle:not([hidden])){align-items:center}
+    .description .desc-toggle{margin:0}
+    .compact .description:has(.desc-toggle:not([hidden])){margin:0}
+    .description .desc-toggle:focus-visible{outline-offset:-2px}
+    @media(max-width:680px){.skyline{stroke-width:3.5;opacity:1}}
+    @media(max-width:370px){.search-wrap{padding-inline:6px}.search-row{gap:0}#saved,#clearBtn{padding-inline:5px}}
+    @media(max-width:340px){#searchInput::placeholder{font-size:.85rem}}
+    .toolbar{top:var(--toolbar-top)}
+    .mast{padding-top:env(safe-area-inset-top,0px)}
+    .card-top h3 a:focus-visible{outline-offset:0}
+    .category-link.active,.filter-btn.active{font-weight:700}
+    #saved[aria-pressed=true]{font-weight:700}
+    @media(max-height:540px) {
+      :root { --section-top:env(safe-area-inset-top,0px); }
+      .toolbar,.side-rail { position:static; max-height:none; }
+      html { scroll-padding-top:var(--section-top); }
+    }
+    @media(max-width:680px) and (min-resolution:1dppx){.skyline path{stroke-linecap:round}}
+    .card-action:focus-visible,.desc-toggle:focus-visible{outline-offset:-2px}
+    .compact .description{align-items:flex-start}
+    .compact .desc-expanded .desc-toggle{align-self:flex-start}
+    #themeToggle {
+      display:grid;
+      place-items:center;
+      min-width:44px;
+      padding:0;
+      color:var(--muted);
+    }
+    :root:not([data-theme="dark"]) .sun, :root[data-theme="dark"] .moon { display:none; }
+    .mobile-tools { position:relative; }
+    .picker-trigger {
+      flex:1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:5px;
+      padding:5px 8px;
+      text-align:left;
+      font-size:.91rem;
+      border:1px solid var(--line);
+      background:var(--paper);
+    }
+    .picker-trigger::after {
+      content:"";
+      flex:0 0 6px;
+      height:6px;
+      margin:0 3px 3px 0;
+      border:solid currentColor;
+      border-width:0 2px 2px 0;
+      transform:rotate(45deg);
+    }
+    .picker-trigger[aria-expanded="true"]::after { transform:rotate(225deg); margin-bottom:-3px; }
+    .picker-trigger[aria-expanded="true"], .picker-trigger[data-active] { color:var(--red); background:var(--tint); }
+    .picker-panel {
+      position:absolute;
+      z-index:2;
+      inset-inline:0;
+      top:calc(100% + 6px);
+      max-height:var(--picker-height, 277px);
+      scrollbar-width:thin;
+      overflow:auto;
+      overscroll-behavior:contain;
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:5px;
+      box-shadow:0 9px 26px #0d122635;
+    }
+    .picker-panel[data-above] { top:auto; bottom:calc(100% + 6px); }
+    .picker-option {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      gap:6px;
+      align-items:center;
+      width:100%;
+      padding:5px 9px;
+      text-align:left;
+      font-size:.9rem;
+      border-radius:8px;
+    }
+    .picker-option[aria-pressed="true"] { background:var(--tint); color:var(--red); font-weight:650; }
+    .picker-option:focus-visible { outline-offset:-2px; }
+    .picker-state { font-size:.76rem; }
+    .picker-state small { margin-inline-start:5px; font-size:inherit; }
+    @media(max-width:800px) {
+      #themeToggle { min-width:44px; }
+      .entry-action { padding-inline:9px; }
+    }
+    @media(max-width:480px) {
+      #stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media(max-width:360px) {
+      #admissionQrWrap { grid-template-columns:minmax(0,95px) minmax(0,1fr); }
+      #noticeLegend li { grid-template-columns:minmax(0,1fr); gap:3px; }
+    }
+    @media(max-width:375px) and (min-width:351px) {
+      .mast nav { gap:0; justify-content:flex-end; margin-inline-start:auto; }
+      .mast button:not(#themeToggle) { padding-inline:3px; font-size:.82rem; }
     }
   </style>
-  <script>
-    (function detectDeviceType() {
-      const root = document.documentElement;
-
-      function applyDeviceType() {
-        const width = window.innerWidth;
-        const pointerIsCoarse = window.matchMedia("(pointer: coarse)").matches;
-        const ua = navigator.userAgent || "";
-        const isMobileUA = /Android|iPhone|iPod|Mobile/i.test(ua);
-        const isTabletUA = /iPad|Tablet/i.test(ua) || (pointerIsCoarse && width >= 700 && width <= 1180);
-        const device = (isMobileUA || (pointerIsCoarse && width < 700)) ? "mobile" : (isTabletUA ? "tablet" : "desktop");
-
-        root.dataset.device = device;
-        if (document.body) {
-          document.body.classList.toggle("mobile-scroll-lock", device === "mobile");
-        }
-      }
-
-      applyDeviceType();
-      document.addEventListener("DOMContentLoaded", applyDeviceType);
-      window.addEventListener("resize", applyDeviceType, { passive: true });
-      window.addEventListener("orientationchange", applyDeviceType, { passive: true });
-    })();
-  </script>
 </head>
 <body>
-  <aside class="domain-banner" id="domainBanner" aria-label="网址更新提醒" hidden>
-    <div class="domain-banner-inner">
-      <p class="domain-banner-message">
-        <strong class="domain-banner-title" id="domainBannerTitle">网址更新</strong>
-        <span id="domainBannerPrefix">本站网址已全面迁移至</span>
-        <a class="domain-banner-link" id="domainBannerLink" href="https://xjtu-links.com/">xjtu-links.com</a>
-        <span id="domainBannerSuffix">；原 xjtu-links.pages.dev 会自动跳转。</span>
-      </p>
-      <div class="domain-banner-controls">
-        <label class="domain-banner-choice">
-          <input id="domainBannerDismiss" type="checkbox">
-          <span id="domainBannerCheckboxLabel">下次不再提醒</span>
-        </label>
-        <button class="domain-banner-close" id="domainBannerClose" type="button" aria-label="关闭网址提醒" title="关闭">×</button>
-      </div>
-    </div>
-  </aside>
-
-  <header class="hero shell">
-    <div class="hero-grid">
-      <section class="hero-main">
-        <p class="kicker" id="pageKicker">XJTU QUICK LINKS</p>
-        <h1 id="pageTitle">西交常用网站汇总</h1>
-        <p class="lead" id="pageLead">把教务、学习、图书馆、校园服务、资源查询和校外考试平台集中到一个页面。支持关键词搜索、按类别跳转、筛选校园网/VPN站点、统一认证站点和学校日常运营重点网站。</p>
-        <div class="stats" id="stats"></div>
-      </section>
-
-      <aside class="notice mobile-collapsible" id="noticePanel">
-        <button class="mobile-collapse-toggle" type="button" data-collapse-toggle="noticePanel" aria-expanded="false">
-          <h2 id="noticeTitle">访问前先看这里</h2>
-          <span class="collapse-indicator" aria-hidden="true">+</span>
+  <header class="shell">
+    <div class="mast">
+      <strong class="brand"><img src="assets/xjtu-links-icon.svg" alt="" width="30" height="30">XJTU Links</strong>
+      <nav aria-label="校园指南">
+        <button data-open="guide">使用说明</button>
+        <button data-open="admissionStrip" id="fresh">新生入学</button>
+        <button data-open="developingPanel" id="friends">友情链接</button>
+        <button id="themeToggle" type="button" aria-label="切换到深色模式" title="切换到深色模式">
+          <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20.8 14A8.8 8.8 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          </svg>
+          <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
+          </svg>
         </button>
-        <div class="collapsible-body">
-          <p id="noticeText">未写完整域名的校内站点默认补全为 .xjtu.edu.cn。标有“需统一认证”的站点需要使用统一身份认证账号密码登录；标有“校园网/VPN”的站点通常需要连接校园网或通过 VPN 访问。</p>
-          <ul class="notice-legend" id="noticeLegend">
-          </ul>
-        </div>
-      </aside>
+      </nav>
     </div>
+    <div class="hero">
+      <div class="heading"><p id="pageKicker"></p><h1 id="pageTitle"></h1>
+      <div class="meta"><span id="siteCount"></span><span>学生维护 · 非官方</span></div></div>
+      <!-- 根据“建筑群.png”的剪影比例重绘，保留双塔、曲面场馆与右侧尖塔。 -->
+      <svg class="skyline" viewBox="0 0 650 108" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs>
+          <g id="campus-gate">
+            <path d="M-15 102l1-8-4-23-2-4h31l-2 4-4 23 1 8M-21 67l5-6 22 0 6 6M-7 60v-4"/>
+            <path d="M-9 102V77h8v25"/>
+          </g>
+          <pattern id="campus-windows" width="6" height="7" patternUnits="userSpaceOnUse">
+            <path fill="currentColor" stroke="none" d="M1.3 1.2h1.8v3.6H1.3z"/>
+          </pattern>
+        </defs>
+        <path fill="currentColor" stroke="none" opacity=".10" d="M0 95h10v4h9V87h3v-5h6v5h3v9h6l-6-26h25l-5 26h11l3-3h5l-6-23h25l-5 26h7v-14h5v15h6V80l2-2v-8l6-9 6 9v8l2 2v17h7v-5l32 5V77l8-5h13l22 14h34v-9l6-9 7-6 7 6 6 9v9h31l25-14h13l8 6v20l38-7 4-10h8l3-8 14-2q58 20 111 0l18 2 4 8h5l5 13h15l9-76 2-4 2-8 2 8 2 4 9 76h9V85h5v-6h5v6h3l3 10h4v-9h9v9h11v-5h8v8h14v10H0z"/>
+        <path d="M1 95h10v4h8V87h3v-5h6v5h3v9h6m13 1h7v-4h5m20 4h5V87h3v-5h5v5h3v11"/>
+        <use href="#campus-gate" x="48"/>
+        <use href="#campus-gate" x="81"/>
+        <path d="M101 102V88l2-3v-5l2-3v-6l4-5 1-6 1 6 5 5v6l2 3v6l2 3v13m-16-23h12m-14 7h17m-16 7h15m-9-20v2m0 7v2m0 7v2"/>
+        <path d="M123 103V91l36 7V75l8-5h12l24 14h33v-7l3-2v-6l6-4v-4h11v4l6 4v6l3 2v7h30l25-14h13l8 6v22l35-7v12"/>
+        <path fill="url(#campus-windows)" stroke="none" d="M161 77l8-5h10l24 14h36v-7l4-3v-6h15v6l4 3v7h34l25-14h11l7 6v24H161z"/>
+        <path d="M127 100l31 4m184 0 32-5M176 72v31m149-31v31m-86-17v17m24-17v17"/>
+        <path d="M374 103l4-15h8l4-9 16-2q54 20 110 0l17 2 4 9h5l5 15m-151-19q59 16 128 0m-104 19 2-11q18 2 34 2v9m8 0v-9q18-1 34-3l3 12"/>
+        <path d="M553 104h5l7-57 1-24 2-4 1-10 1 10 2 4 1 24 7 57h7m-21-76 3-4 3 4v6h-6zm-4 46h14"/>
+        <path d="M585 103h4V88h4v-7h5v7h4v11h5v-9h10v9h7v-4h10v8h15M1 106h648"/>
+      </svg>
+    </div>
+    <aside id="domainBanner" hidden aria-label="网址更新提醒">
+      <details><summary><b id="domainBannerTitle"></b> · <span id="bannerHost"></span></summary>
+      <p><span id="domainBannerPrefix"></span> <a id="domainBannerLink"></a><span id="domainBannerSuffix"></span></p>
+      <label><input type="checkbox" id="domainBannerDismiss"><span id="domainBannerCheckboxLabel"></span></label>
+      <button id="rememberBanner">关闭提醒</button></details>
+      <button id="domainBannerClose" aria-label="关闭网址提醒">×</button>
+    </aside>
   </header>
-
-  <section class="admission-strip shell mobile-collapsible" id="admissionStrip" aria-label="新生入学提醒">
-    <button class="mobile-collapse-toggle admission-toggle" type="button" data-collapse-toggle="admissionStrip" aria-expanded="false">
-      <span class="admission-copy">
-        <span class="admission-kicker" id="admissionKicker">新生入学提醒</span>
-        <span class="admission-title" id="admissionTitle">入学前先完成这几件事</span>
-      </span>
-      <span class="collapse-indicator" aria-hidden="true">+</span>
-    </button>
-    <div class="admission-body collapsible-body">
-      <ul class="admission-items" id="admissionItems"></ul>
-      <figure class="admission-qr" id="admissionQrWrap">
-        <img id="admissionQr" src="assets/wecom-qr.png" alt="西安交通大学企业微信二维码">
-        <figcaption>
-          <strong id="admissionQrTitle">西安交通大学企业微信</strong>
-          <span id="admissionQrHint">扫码加入企业微信</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="toolbar shell" aria-label="搜索与筛选">
     <div class="search-row">
       <label class="search-wrap">
-        <input id="searchInput" type="search" placeholder="搜索：选课、成绩、图书馆、VPN、统一认证、四六级、教师主页..." autocomplete="off">
-        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" aria-label="搜索站点、网址或关键词" placeholder="搜站点、网址、关键词" autocomplete="off" enterkeyhint="search">
+        <kbd>/</kbd>
       </label>
-      <button class="clear-btn" id="clearBtn" type="button">清空</button>
+      <button id="clearBtn" title="清空搜索并重置所有筛选">重置</button>
+      <button id="saved" aria-pressed="false" title="只看收藏，保存在此浏览器">我的收藏</button>
     </div>
-    <div class="filters" id="filters"></div>
+    <div class="mobile-tools">
+      <button class="picker-trigger" id="categoryPicker" type="button" data-picker="category" aria-expanded="false" aria-controls="pickerPanel" aria-label="按分类查找：全部分类">全部分类</button>
+      <button class="picker-trigger" id="tagPicker" type="button" data-picker="filter" aria-expanded="false" aria-controls="pickerPanel" aria-label="按标签筛选：全部标签">全部标签</button>
+      <div class="picker-panel" id="pickerPanel" role="group" aria-label="筛选选项" hidden></div>
+    </div>
+    <div class="filters" id="filters" aria-label="标签筛选"></div>
+    <button id="density" aria-pressed="false" title="切换精简显示">精简</button>
+    <span id="resultCount" class="sr" role="status"></span>
   </section>
-
   <main class="shell layout">
     <aside class="side-rail">
-      <nav class="category-nav" aria-label="分类导航">
-        <h2>分类导航</h2>
-        <div class="nav-list" id="categoryNav"></div>
-      </nav>
-
-      <section class="updated-panel" id="updatedPanel" aria-label="页面更新时间">
-        <h2>最近更新</h2>
-        <time class="updated-time" id="updatedTime"></time>
-      </section>
-
-      <section class="developing-panel" id="developingPanel" aria-label="友情链接">
-        <h2>友情链接</h2>
-        <div class="developing-list" id="developingPages"></div>
-      </section>
+      <nav aria-label="分类导航"><h2>站点分类</h2><div id="categoryNav"></div></nav>
+      <section id="updatedPanel">最近更新 <time id="updatedTime"></time></section>
     </aside>
-
-    <div>
+    <div class="results">
       <div id="content"></div>
-      <section class="note-box">
-        <h2 id="noteTitle">说明与备注</h2>
-        <div id="noteParagraphs"></div>
-      </section>
+      <section class="note-box"><h2 id="noteTitle"></h2><div id="noteParagraphs"></div></section>
     </div>
   </main>
+  <dialog id="guide" aria-labelledby="guideHeading">
+    <header class="dialog-head"><h2 id="guideHeading">使用说明</h2><button type="button" data-close autofocus>关闭</button></header>
+    <div class="dialog-body">
+      <section class="sheet-section">
+        <h3 id="noticeTitle">访问前先看这里</h3>
+        <p id="noticeText"></p>
+        <ul id="noticeLegend"></ul>
+      </section>
+      <section class="sheet-section">
+        <h3>查找与使用</h3>
+        <p>可用网址、短域名或站点名称搜索。点「打开」进入网站，「复制网址」获取完整地址。带校园网/VPN 标签的站点可查看卡片上的 WebVPN 入口。</p>
+        <p>收藏保存在当前浏览器。电脑上按 <kbd>/</kbd> 可定位搜索框。</p>
+      </section>
+      <section class="sheet-section">
+        <h3>关于本站</h3>
+        <p id="pageLead"></p>
+        <div id="stats" aria-label="站点统计"></div>
+        <div class="sheet-meta"><span id="guideKicker"></span><span id="guideDate"></span></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="admissionStrip" aria-labelledby="admissionHeading">
+    <header class="dialog-head"><h2 id="admissionHeading">新生入学</h2><button type="button" data-close autofocus>关闭</button></header>
+    <div class="dialog-body">
+      <section class="sheet-section">
+        <h3><span id="admissionKicker"></span> <span id="admissionTitle"></span></h3>
+        <ol id="admissionItems"></ol>
+      </section>
+      <figure id="admissionQrWrap">
+        <img id="admissionQr" width="180" height="180" alt="">
+        <figcaption><strong id="admissionQrTitle"></strong><span id="admissionQrHint"></span></figcaption>
+      </figure>
+    </div>
+  </dialog>
+  <dialog id="developingPanel" aria-labelledby="friendTitle">
+    <header class="dialog-head"><h2 id="friendTitle">友情链接</h2><button type="button" data-close autofocus>关闭</button></header>
+    <div class="dialog-body" id="developingPages"></div>
+  </dialog>
 
   <footer class="site-footer" id="siteFooter">维护者：润铎</footer>
 
@@ -2009,7 +633,7 @@
           title: "西交常用网站汇总（本科生）",
           lead: "本站为非官方信息导航项目，与相关学校、学院及书院官方网站不存在隶属关系。 站内名称、标识及外部链接仅用于信息索引，相关权益归原权利人所有。\n\n支持关键词搜索、按类别跳转、WebVPN网址转换等。\n部分可能集成到一网通办的入口，例如出入境服务等，此处没有重复提及。",
           noticeTitle: "访问前先看这里",
-          noticeText: "未写完整域名的校内站点默认补全为 .xjtu.edu.cn。\n标有“需统一认证”的站点需要使用统一身份认证账号密码登录；\n标有“校园网/VPN”的站点通常需要连接校园网或通过 VPN 访问。",
+          noticeText: "未写完整域名的校内站点默认补全为 .xjtu.edu.cn。",
           domainBanner: {
                 enabled: true,
                 title: "网址更新",
@@ -2023,20 +647,32 @@
           },
           legendItems: [
                 {
-                      title: "重点网站",
-                      text: "与学习、办事、资源获取等校园流程关系密切"
-                },
-                {
-                      title: "图书馆",
-                      text: "图书馆内预约办理与文献数据库等入口"
+                      title: "统一认证",
+                      text: "需要使用西安交通大学统一身份认证账号登录。"
                 },
                 {
                       title: "校园网/VPN",
-                      text: "需连接校园网、教育网或通过VPN访问"
+                      text: "通常需连接校园网、教育网，或通过校方 VPN 访问。"
                 },
                 {
-                      title: "校外站点",
-                      text: "校外学习、考试、文献检索平台与工具网站"
+                      title: "图书馆",
+                      text: "图书馆预约、办理服务或文献数据库等入口。"
+                },
+                {
+                      title: "重点网站",
+                      text: "与学习、办事、资源获取等校园流程关系密切。"
+                },
+                {
+                      title: "高频",
+                      text: "学生在日常学习、生活或办理事务时常用的入口。"
+                },
+                {
+                      title: "校外",
+                      text: "校外学习、考试、文献检索平台与工具网站，访问条件以该站为准。"
+                },
+                {
+                      title: "已停用",
+                      text: "已停用或被替代的旧站，保留网址供查阅。"
                 }
           ],
           admissionStrip: {
@@ -2060,7 +696,7 @@
                 "本说明文档为学生自制，必然会有谬误之处。",
                 "标识为“重点网站”的，代表它们与学校日常学习、办事、资源获取等流程关系密切。2026 年上半年网络攻防演练期间，这些重点网站会出现“无法打开”、“内部跳转受限”、“访问不稳定”与“反复二次验证”的情况。"
           ],
-          lastUpdated: "2026-12-08",
+          lastUpdated: "2026-12-09",
           copyright: {
                 startYear: 2026,
                 holder: "Jinze"
@@ -2210,6 +846,12 @@
                 status: "内测中",
                 description: "学生自制小游戏，尚未购买域名，故而打开会是一个服务器地址。",
                 url: "http://47.99.48.177/"
+          },
+          {
+                title: "少学组资料站",
+                status: "开放中",
+                description: "学生自行开发，用于少年班项目相关资料分享。",
+                url: "https://shaoxuezu.com"
           },
           {
                 title: "钱班入学指南",
@@ -2747,12 +1389,6 @@
           },
           {
                 c: "resource",
-                n: "少学组",
-                d: "（夹带私货）学生自行开发，用于少年班项目相关资料分享。",
-                u: "https://shaoxuezu.com"
-          },
-          {
-                c: "resource",
                 n: "校档案馆",
                 d: "档案馆门户网站，可查询交大历年大事记、查档流程与申请查档入口等",
                 short: "archives",
@@ -2968,15 +1604,6 @@
       return [];
     }
 
-    function getDisplayUrl(site) {
-      return siteLinks(site).map((link) => link.label).join(" 或 ");
-    }
-
-    function linkList(site) {
-      return siteLinks(site).map((link) => `
-        <a class="url" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${markText(link.label)}</a>
-      `).join("");
-    }
 
     function normalize(text) {
       return String(text || "").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, "");
@@ -3057,15 +1684,6 @@
       return scores.reduce((sum, score) => sum + score, 0) / scores.length;
     }
 
-    function matchesSearchAndTag(site) {
-      const byFilter = state.filter === "all" || Boolean(site[state.filter]);
-      return byFilter && siteSearchScore(site) > 0;
-    }
-
-    function matches(site) {
-      const byCategory = state.category === "all" || site.c === state.category;
-      return matchesSearchAndTag(site) && byCategory;
-    }
 
     function escapeHtml(text) {
       return String(text).replace(/[&<>"']/g, (char) => ({
@@ -3085,50 +1703,71 @@
       return safe.replace(new RegExp(escapedQuery, "gi"), (match) => `<mark>${match}</mark>`);
     }
 
-    function badges(site) {
-      return tagDefinitions
-        .filter((tag) => site[tag.id])
-        .map((tag) => `<span class="badge ${escapeHtml(tag.className || "")}">${escapeHtml(tag.label)}</span>`)
-        .join("");
+    function tagBadge(tag) {
+      return `<span class="badge ${escapeHtml(tag.className || "")}" data-tag="${escapeHtml(tag.id || "")}">${escapeHtml(tag.label)}</span>`;
     }
 
+    function badges(site) {
+      return tagDefinitions.filter(tag => site[tag.id]).map(tagBadge).join("");
+    }
+
+    function entryDisplay(site, link) {
+      const label = link.label?.trim();
+      if (site.short && !site.links && !site.u) return { text:site.short, named:false };
+
+      // Keep custom names and paths. Only shorten a campus subdomain's home address.
+      const root = site.links && link.url.match(/^https?:\/\/([a-z0-9-]+)\.xjtu\.edu\.cn\/?$/i);
+      const host = root ? root[1] + ".xjtu.edu.cn" : "";
+      const normalizedLabel = label?.toLowerCase().replace(/\/$/, "");
+      if (root && (!label || [host, root[1], link.url.replace(/\/$/, "")].some(value => normalizedLabel === value.toLowerCase()))) {
+        return { text:root[1], named:false };
+      }
+
+      return { text:label || link.url, named:Boolean(label && label !== link.url) };
+    }
+
+
+
+    const savedKey = "xjtu-links-stars-v1";
+    let favorites = new Set();
+    try { favorites = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]")); } catch {}
+    const keyFor = site => siteLinks(site)[0]?.url || site.n;
+    const external = 'target="_blank" rel="noopener noreferrer"';
     function card(site) {
       const links = siteLinks(site);
-      const displayUrl = getDisplayUrl(site);
-      const category = categories.find((item) => item.id === site.c);
-      const hasMultipleLinks = links.length > 1;
-      const openButtons = links.map((link, index) => `
-        <a class="action-btn ${index === 0 && !site.retired ? "primary" : ""}" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" ${site.retired ? "aria-disabled=\"true\"" : ""}>${hasMultipleLinks ? `点击跳转${index + 1}` : "点击跳转"}</a>
-      `).join("");
-      const copyButtons = links.map((link, index) => `
-        <button class="action-btn" type="button" data-copy="${escapeHtml(link.url)}">${hasMultipleLinks ? `复制网址${index + 1}` : "复制网址"}</button>
-      `).join("");
-      const webvpnLinks = site.campus && !site.retired && Array.isArray(site.webvpnLinks) ? site.webvpnLinks : [];
-      const webvpnButtons = webvpnLinks.map((url, index) => `
-        <a class="action-btn webvpn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${webvpnLinks.length > 1 ? `通过WebVPN访问${index + 1}` : "通过WebVPN访问"}</a>
-      `).join("");
+      const category = categories.find(item => item.id === site.c);
+      const name = escapeHtml(site.n);
+      const title = links.length === 1 ? '<a href="'+escapeHtml(links[0].url)+'" '+external+'>'+markText(site.n)+'</a>' : markText(site.n);
+      const isRetired = Boolean(site.retired) || site.c === "retired";
+      const entries = links.map((link, index) => {
+        const url = escapeHtml(link.url);
+        const display = entryDisplay(site, link);
+        const context = escapeHtml(site.n + (links.length > 1 ? " · " + display.text : ""));
+        const vpn = site.campus && !isRetired && site.webvpnLinks?.[index];
+        const openLabel = isRetired ? "打开旧站" : "打开";
 
-      return `
-        <article class="site-card" data-category="${site.c}">
-          <div class="card-top">
-            <div>
-              <h3>${markText(site.n)}</h3>
-              <div class="url-list">
-                ${linkList(site)}
-              </div>
-            </div>
-            <span class="category-meta">所属分类 · <strong>${escapeHtml(category.name)}</strong></span>
+        return `<div class="entry">
+          <a class="url${display.named ? " is-name" : ""}" href="${url}" ${external} title="${url}" aria-label="${openLabel} ${escapeHtml(display.text)}（新标签页）">${markText(display.text)}</a>
+          <div class="entry-actions">
+            <a class="entry-action open-site" href="${url}" ${external} aria-label="${openLabel} ${context}（新标签页）">${openLabel}</a>
+            <button class="entry-action" type="button" data-copy="${url}" aria-label="复制 ${context} 的完整网址">复制网址</button>
+            ${vpn ? `<a class="entry-action webvpn" href="${escapeHtml(vpn)}" ${external} aria-label="通过 WebVPN 访问 ${context}">WebVPN 访问</a>` : ""}
           </div>
-          <div class="badges">${badges(site)}</div>
-          <p class="desc">${markText(site.d)}</p>
-          <button class="desc-toggle" type="button" data-desc-toggle aria-expanded="false">更多</button>
-          <div class="actions">
-            ${openButtons}
-            ${copyButtons}
-            ${webvpnButtons}
-          </div>
-        </article>
-      `;
+        </div>`;
+      }).join("");
+      const retiredBadge = isRetired && !site.retired
+        ? '<span class="badge retired">已停用</span>'
+        : "";
+      return `<article class="site-card${isRetired ? " is-retired" : ""}" data-category="${escapeHtml(site.c)}">
+        <div class="card-top"><div class="identity"><h3>${title}</h3><div class="badges">${retiredBadge}${badges(site)}</div></div>
+          <button class="card-action favorite" data-star="${sites.indexOf(site)}" title="收藏或取消收藏" aria-label="收藏${name}" aria-pressed="${favorites.has(keyFor(site))}">${favorites.has(keyFor(site)) ? "已收藏" : "收藏"}</button>
+        </div>
+        ${state.query.trim() ? '<span class="category-meta">'+escapeHtml(category?.name || "")+'</span>' : ""}
+        <div class="description"><div class="desc">${renderDescription(site.d)}</div>
+          <button class="desc-toggle" hidden data-desc-toggle aria-expanded="false">展开</button>
+        </div>
+        <div class="entries">${entries}</div>
+      </article>`;
     }
 
     function renderStats() {
@@ -3149,12 +1788,13 @@
       $("#pageLead").textContent = pageConfig.lead || "";
       $("#noticeTitle").textContent = pageConfig.noticeTitle || "";
       $("#noticeText").textContent = pageConfig.noticeText || "";
-      $("#noticeLegend").innerHTML = (pageConfig.legendItems || []).map((item) => `
-        <li><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text)}</span></li>
-      `).join("");
+      $("#noticeLegend").innerHTML = (pageConfig.legendItems || []).map(item => {
+        const tag = tagDefinitions.find(tag => item.title === tag.label || item.title === tag.filterLabel);
+        return `<li>${tagBadge(tag || { label:item.title })}<span class="legend-description">${escapeHtml(item.text)}</span></li>`;
+      }).join("");
       const admission = pageConfig.admissionStrip || {};
-      $("#admissionStrip").hidden = admission.enabled === false;
-      $("#admissionKicker").textContent = admission.kicker || "";
+      $("#fresh").hidden = admission.enabled === false;
+      $("#admissionKicker").textContent = admission.kicker || (admission.title ? "" : "入学事项");
       $("#admissionTitle").textContent = admission.title || "";
       $("#admissionItems").innerHTML = (admission.items || []).filter(Boolean).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
       $("#admissionQrWrap").hidden = !admission.qrSrc;
@@ -3353,16 +1993,15 @@
     }
 
     function renderDevelopingPages() {
-      const panel = $("#developingPanel");
-      const list = $("#developingPages");
       const pages = (developingPages || []).filter((page) => page && page.title && page.url);
-      panel.hidden = !pages.length;
-      list.innerHTML = pages.map((page) => `
-        <a class="developing-link" href="${escapeHtml(page.url)}" target="_blank" rel="noopener noreferrer">
+      $("#friends").hidden = !pages.length;
+      $("#developingPages").innerHTML = pages.map((page) => `
+        <a class="developing-link" href="${escapeHtml(page.url)}" ${external} aria-label="打开 ${escapeHtml(page.title)}（新标签页）">
           <span class="developing-top">
             <strong>${escapeHtml(page.title)}</strong>
-            <em>${escapeHtml(page.status || "友情链接")}</em>
+            ${page.status ? `<span class="developing-status">${escapeHtml(page.status)}</span>` : ""}
           </span>
+          <span class="developing-open" aria-hidden="true">打开</span>
           ${page.description ? `<span class="developing-desc">${escapeHtml(page.description)}</span>` : ""}
         </a>
       `).join("");
@@ -3370,36 +2009,124 @@
 
     function renderFilters() {
       $("#filters").innerHTML = filters.map((filter) => `
-        <button class="filter-btn ${state.filter === filter.id ? "active" : ""}" type="button" data-filter="${filter.id}">${filter.label}</button>
+        <button class="filter-btn ${state.filter === filter.id ? "active" : ""}" type="button" aria-pressed="${state.filter === filter.id}" data-filter="${escapeHtml(filter.id)}">${escapeHtml(filter.label)}</button>
       `).join("");
     }
 
-    function renderNav(visibleSites) {
+    const pickerLabels = { category: "按分类查找", filter: "按标签筛选" };
+    const pickerPanel = $("#pickerPanel");
+    let pickerOptions = {};
+    let activePicker = null;
+
+    function renderFilterNavigation(visibleSites) {
+      const counts = new Map();
+      visibleSites.forEach(site => counts.set(site.c, (counts.get(site.c) || 0) + 1));
       const items = [{ id: "all", name: "全部站点" }, ...categories];
-      $("#categoryNav").innerHTML = items.map((category) => {
-        const count = category.id === "all" ? visibleSites.length : visibleSites.filter((site) => site.c === category.id).length;
-        return `
-          <button class="category-link ${state.category === category.id ? "active" : ""}" type="button" data-nav="${category.id}">
-            <span>${escapeHtml(category.name)}</span>
-            <span class="count">${count}</span>
-          </button>
-        `;
-      }).join("");
+      const countFor = id => id === "all" ? visibleSites.length : counts.get(id) || 0;
+
+      $("#categoryNav").innerHTML = items.map(category => `
+        <button class="category-link ${state.category === category.id ? "active" : ""}" type="button" aria-pressed="${state.category === category.id}" data-nav="${escapeHtml(category.id)}">
+          <span>${escapeHtml(category.name)}</span>
+          <span class="count">${countFor(category.id)}</span>
+        </button>
+      `).join("");
+
+      pickerOptions = {
+        category: items.map(({ id, name }) => ({ id, label: id === "all" ? "全部分类" : name, count: countFor(id) })),
+        filter: filters.map(({ id, label }) => ({ id, label: id === "all" ? "全部标签" : label }))
+      };
+      document.querySelectorAll("[data-picker]").forEach(trigger => {
+        const type = trigger.dataset.picker;
+        const current = pickerOptions[type].find(option => option.id === state[type]);
+        trigger.textContent = current.label;
+        trigger.setAttribute("aria-label", pickerLabels[type] + "：" + current.label);
+        trigger.toggleAttribute("data-active", current.id !== "all");
+      });
+      renderFilters();
     }
+
+    function placePicker() {
+      if (!activePicker) return;
+      if (!activePicker.getClientRects().length) return closePicker();
+      const box = activePicker.parentElement.getBoundingClientRect();
+      const viewport = window.visualViewport;
+      const top = viewport?.offsetTop || 0;
+      const bottom = top + (viewport?.height || window.innerHeight);
+      const below = bottom - box.bottom - 14;
+      const above = box.top - top - 14;
+      const opensAbove = below < 226 && above > below;
+      pickerPanel.toggleAttribute("data-above", opensAbove);
+      pickerPanel.style.setProperty("--picker-height", Math.max(44, Math.min(277, opensAbove ? above : below)) + "px");
+    }
+
+    function closePicker(restoreFocus = false) {
+      if (!activePicker) return;
+      const trigger = activePicker;
+      activePicker = null;
+      trigger.setAttribute("aria-expanded", "false");
+      pickerPanel.hidden = true;
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+
+    function openPicker(trigger) {
+      if (trigger === activePicker) return closePicker(true);
+      closePicker();
+      activePicker = trigger;
+      const type = trigger.dataset.picker;
+      pickerPanel.setAttribute("aria-label", pickerLabels[type]);
+      pickerPanel.innerHTML = pickerOptions[type].map(({ id, label, count }) => {
+        const selected = state[type] === id;
+        return `<button class="picker-option" type="button" data-pick="${escapeHtml(id)}" aria-pressed="${selected}">
+          <span>${escapeHtml(label)}</span>
+          <span class="picker-state">${count == null ? "" : count + " 个"}${selected ? "<small>已选</small>" : ""}</span>
+        </button>`;
+      }).join("");
+      pickerPanel.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      placePicker();
+      pickerPanel.querySelector('[aria-pressed="true"]')?.focus();
+    }
+
+    document.addEventListener("pointerdown", event => {
+      if (activePicker && !event.target.closest(".mobile-tools")) closePicker();
+    });
+    document.addEventListener("focusin", event => {
+      if (activePicker && !event.target.closest(".mobile-tools")) closePicker();
+    });
+    window.addEventListener("resize", placePicker, { passive: true });
+    window.addEventListener("scroll", placePicker, { passive: true });
+    window.visualViewport?.addEventListener("resize", placePicker, { passive: true });
+
+    function updateThemeToggle() {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      const label = isDark ? "切换到浅色模式" : "切换到深色模式";
+      const button = $("#themeToggle");
+      button.title = label;
+      button.setAttribute("aria-label", label);
+    }
+
+    $("#themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("xjtu-links-theme", root.dataset.theme); } catch {}
+      updateThemeToggle();
+    });
+    updateThemeToggle();
 
     function renderContent() {
       const scored = sites
         .map((site, index) => ({ site, index, score: siteSearchScore(site) }))
-        .filter(({ site, score }) => score > 0 && (state.filter === "all" || Boolean(site[state.filter])));
+        .filter(({ site, score }) => score > 0 && (!state.saved || favorites.has(keyFor(site))) && (state.filter === "all" || Boolean(site[state.filter])));
       const navVisible = scored.map(({ site }) => site);
       const visible = scored.filter(({ site }) => state.category === "all" || site.c === state.category);
-      renderNav(navVisible);
-      renderFilters();
+      $("#saved").setAttribute("aria-pressed",String(Boolean(state.saved)));
+      $("#resultCount").textContent = "找到 " + visible.length + " 个站点";
+      renderFilterNavigation(navVisible);
 
       if (!visible.length) {
         content.innerHTML = `
           <section class="empty-state">
-            没有找到匹配的网站。可以换一个关键词，或切回“全部”筛选和“全部站点”分类。
+            ${state.saved && !favorites.size ? "还没有收藏。点击站点旁的「收藏」，下次就能在这里找到它。" : "没有符合条件的站点，试试其他关键词或筛选条件。"} <button data-reset>查看全部站点</button>
           </section>
         `;
         return;
@@ -3410,9 +2137,10 @@
         content.innerHTML = `
           <section class="section" id="search-results">
             <div class="section-head">
-              <div><h2>搜索结果</h2></div>
-              <p>按与“${escapeHtml(state.query.trim())}”的相似度排列，共 ${ranked.length} 个</p>
+              <h2>搜索结果</h2>
+              <span class="section-count">${ranked.length} 个站点</span>
             </div>
+            <p class="section-summary">“${escapeHtml(state.query.trim())}”</p>
             <div class="cards">${ranked.map(card).join("")}</div>
           </section>
         `;
@@ -3424,13 +2152,12 @@
         const group = visible.filter(({ site }) => site.c === category.id).map(({ site }) => site);
         if (!group.length) return "";
         return `
-          <section class="section" id="${category.id}">
+          <section class="section${category.id === "retired" ? " is-retired" : ""}" id="group-${escapeHtml(category.id)}">
             <div class="section-head">
-              <div>
-                <h2>${escapeHtml(category.name)}</h2>
-              </div>
-              <p>${escapeHtml(category.hint)}，共 ${group.length} 个</p>
+              <h2>${escapeHtml(category.name)}</h2>
+              <span class="section-count">${group.length} 个站点</span>
             </div>
+            ${category.hint ? `<p class="section-summary">${escapeHtml(category.hint)}</p>` : ""}
             <div class="cards">
               ${group.map(card).join("")}
             </div>
@@ -3440,32 +2167,33 @@
       requestAnimationFrame(updateDescToggles);
     }
 
-    function updateDescToggles() {
-      const isMobile = document.documentElement.dataset.device === "mobile";
-      document.querySelectorAll(".site-card").forEach((card) => {
-        const desc = card.querySelector(".desc");
-        const toggle = card.querySelector("[data-desc-toggle]");
-        if (!desc || !toggle) return;
-        card.classList.remove("has-desc-overflow");
-        toggle.hidden = true;
-        if (!isMobile) {
-          card.classList.remove("desc-expanded");
-          toggle.setAttribute("aria-expanded", "false");
-          toggle.textContent = "更多";
-          return;
-        }
+    function renderDescription(text) {
+      const description = String(text ?? "").trim();
+      if (!description) return "";
+      return description.split(/\r\n?|\n/).map(line => `<p>${markText(line.trim())}</p>`).join("");
+    }
 
-        const lineHeight = parseFloat(getComputedStyle(desc).lineHeight) || 20;
-        const needsToggle = desc.scrollHeight > lineHeight * 2 + 3;
-        if (needsToggle) {
-          card.classList.add("has-desc-overflow");
-          toggle.hidden = false;
-          const expanded = card.classList.contains("desc-expanded");
-          toggle.setAttribute("aria-expanded", String(expanded));
-          toggle.textContent = expanded ? "收起" : "更多";
-        } else {
-          card.classList.remove("desc-expanded");
-        }
+    function updateDescToggles() {
+      const compact = document.body.classList.contains("compact");
+      const cards = [...document.querySelectorAll(".site-card")].map(card => ({
+        card, desc:card.querySelector(".desc"), button:card.querySelector("[data-desc-toggle]"),
+        expanded:card.classList.contains("desc-expanded")
+      }));
+      // Measure all summaries at full row width before reserving space for a button.
+      for (const {card,button} of cards) {
+        card.classList.remove("desc-expanded");
+        button.hidden = true;
+      }
+      const clipped = cards.map(({desc}) => {
+        const first = desc.firstElementChild;
+        return compact && first && (desc.childElementCount > 1 || first.scrollWidth > first.clientWidth + 1);
+      });
+      cards.forEach(({card,button,expanded},i) => {
+        const open = clipped[i] && expanded;
+        card.classList.toggle("desc-expanded",open);
+        button.hidden = !clipped[i];
+        button.setAttribute("aria-expanded",String(open));
+        button.textContent = open ? "收起" : "展开";
       });
     }
 
@@ -3486,112 +2214,132 @@
         input.value = text;
         document.body.appendChild(input);
         input.select();
-        document.execCommand("copy");
+        const copied = document.execCommand("copy");
         input.remove();
-        showToast("网址已复制");
+        showToast(copied ? "网址已复制" : "复制失败，请长按或右键链接复制");
       }
     }
 
-    document.addEventListener("click", (event) => {
-      const collapseButton = event.target.closest("[data-collapse-toggle]");
-      if (collapseButton && document.documentElement.dataset.device === "mobile") {
-        const panel = document.getElementById(collapseButton.dataset.collapseToggle);
-        if (!panel) return;
-        const expanded = panel.classList.toggle("is-expanded");
-        collapseButton.setAttribute("aria-expanded", String(expanded));
-        return;
-      }
 
-      const filterButton = event.target.closest("[data-filter]");
-      if (filterButton) {
-        state.filter = filterButton.dataset.filter;
-        renderContent();
-        return;
-      }
-
-      const navButton = event.target.closest("[data-nav]");
-      if (navButton) {
-        state.category = navButton.dataset.nav;
-        renderContent();
-        return;
-      }
-
-      const descToggle = event.target.closest("[data-desc-toggle]");
-      if (descToggle) {
-        const card = descToggle.closest(".site-card");
-        if (!card) return;
-        const expanded = card.classList.toggle("desc-expanded");
-        descToggle.setAttribute("aria-expanded", String(expanded));
-        descToggle.textContent = expanded ? "收起" : "更多";
-        return;
-      }
-
-      const copyButton = event.target.closest("[data-copy]");
-      if (copyButton) {
-        copyText(copyButton.dataset.copy);
-      }
-    });
-
-    searchInput.addEventListener("input", (event) => {
-      state.query = event.target.value;
+    function refreshResults(focusSelector) {
+      const bar = document.querySelector(".toolbar");
+      const wasScrolled = bar.getBoundingClientRect().top <= (parseFloat(getComputedStyle(bar).top) || 0) + 1;
+      const headerBottom = document.querySelector("header").getBoundingClientRect().bottom + window.scrollY;
       renderContent();
+      if (focusSelector) $(focusSelector)?.focus({preventScroll:true});
+      if (wasScrolled) window.scrollTo(0, headerBottom);
+    }
+    function resetFilters() {
+      state.query = searchInput.value = "";
+      state.filter = state.category = "all";
+      state.saved = false;
+      refreshResults("#searchInput");
+    }
+    document.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (event.target.matches("dialog") && event.target === document.elementFromPoint(event.clientX,event.clientY)) {
+        const r = event.target.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) event.target.close();
+      }
+      if (!button) return;
+      const d = button.dataset;
+      if (d.picker) openPicker(button);
+      if (d.pick && activePicker) {
+        state[activePicker.dataset.picker] = d.pick;
+        closePicker(true);
+        refreshResults();
+      }
+      if (d.open) {
+        closePicker();
+        const dialog = document.getElementById(d.open);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      }
+      if ("close" in d) button.closest("dialog").close();
+      if (button.id === "rememberBanner") $("#domainBannerClose").click();
+      if (button.id === "density") {
+        const on = document.body.classList.toggle("compact");
+        button.setAttribute("aria-pressed",String(on));
+        try { localStorage.setItem("xjtu-compact",String(on)); } catch {}
+        document.querySelectorAll(".desc-expanded").forEach(el=>el.classList.remove("desc-expanded"));
+        updateDescToggles();
+        showToast(on ? "已显示一行简介，点展开可查看全文" : "已显示完整简介");
+      }
+      if (button.id === "clearBtn" || "reset" in d) resetFilters();
+      if (button.id === "saved") { state.saved = !state.saved; refreshResults(); }
+      if ("star" in d) {
+        const key = keyFor(sites[Number(d.star)]);
+        const adding = !favorites.has(key);
+        if (adding) favorites.add(key); else favorites.delete(key);
+        try {
+          localStorage.setItem(savedKey,JSON.stringify([...favorites]));
+          showToast(adding ? "已收藏到此浏览器" : "已取消收藏");
+        } catch { showToast("浏览器限制存储，收藏仅本次有效"); }
+        document.querySelectorAll("[data-star]").forEach(b => {
+          b.setAttribute("aria-pressed",String(favorites.has(keyFor(sites[Number(b.dataset.star)]))));
+          b.textContent = b.getAttribute("aria-pressed") === "true" ? "已收藏" : "收藏";
+        });
+        if (state.saved) { renderContent(); $("#saved").focus({preventScroll:true}); }
+      }
+      if (d.filter) { state.filter = d.filter; refreshResults(".filter-btn.active"); }
+      if (d.nav) { state.category = d.nav; refreshResults(".category-link.active"); }
+      if ("descToggle" in d) {
+        const expanded = button.closest("article").classList.toggle("desc-expanded");
+        button.setAttribute("aria-expanded",String(expanded));
+        button.textContent = expanded ? "收起" : "展开";
+      }
+      if (d.copy) copyText(d.copy);
     });
-
-    $("#clearBtn").addEventListener("click", () => {
-      state.query = "";
-      state.filter = "all";
-      state.category = "all";
-      searchInput.value = "";
-      renderContent();
+    document.addEventListener("keydown",event => {
+      if (activePicker && event.key === "Escape") {
+        event.preventDefault();
+        closePicker(true);
+        return;
+      }
+      if (activePicker && event.target.closest(".mobile-tools") && ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        const options = [...pickerPanel.querySelectorAll("button")];
+        const current = options.indexOf(document.activeElement);
+        const next = { ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: options.length - 1 }[event.key];
+        options[Math.max(0, Math.min(options.length - 1, next))]?.focus();
+        return;
+      }
+      if (event.key !== "/" || event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
+          event.target.matches("input,select,textarea") || $("dialog[open]")) return;
+      event.preventDefault();
       searchInput.focus();
     });
+    searchInput.addEventListener("input", () => { state.query = searchInput.value; refreshResults(); });
 
-    function fitMobileTitle() {
-      const title = $("#pageTitle");
-      if (document.documentElement.dataset.device !== "mobile") {
-        title.style.removeProperty("font-size");
-        return;
-      }
-      let size = 32;
-      title.style.fontSize = `${size}px`;
-      while (size > 20 && title.scrollWidth > title.clientWidth) {
-        size -= 1;
-        title.style.fontSize = `${size}px`;
-      }
+    const bar = $(".toolbar");
+    function measureBar() {
+      document.documentElement.style.setProperty("--toolbar-height", Math.ceil(bar.getBoundingClientRect().height) + "px");
     }
-
-    function updateStickyOffsets() {
-      const toolbar = document.querySelector(".toolbar");
-      if (!toolbar || window.getComputedStyle(toolbar).position !== "sticky") {
-        document.documentElement.style.removeProperty("--side-rail-sticky-top");
-        return;
-      }
-      const toolbarHeight = Math.ceil(toolbar.getBoundingClientRect().height);
-      document.documentElement.style.setProperty("--side-rail-sticky-top", `${toolbarHeight + 12}px`);
-    }
-
-    function refreshResponsiveDetails() {
-      requestAnimationFrame(() => {
-        updateDescToggles();
-        fitMobileTitle();
-        updateStickyOffsets();
-      });
-    }
-
-    window.addEventListener("resize", refreshResponsiveDetails, { passive: true });
-    window.addEventListener("orientationchange", refreshResponsiveDetails, { passive: true });
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(updateStickyOffsets).observe(document.querySelector(".toolbar"));
-    }
-
+    new ResizeObserver(measureBar).observe(bar);
+    window.addEventListener("resize",updateDescToggles);
+    document.fonts?.ready.then(updateDescToggles);
     renderPageConfig();
-    initVisitCounter();
-    // initDomainNotice(); // Legacy modal; restore only if a blocking notice is needed again.
+    const suffix = $("#pageTitle").textContent.match(/（[^（）]+）$/);
+    if (suffix) {
+      const small = document.createElement("small");
+      small.textContent = suffix[0];
+      $("#pageTitle").textContent = $("#pageTitle").textContent.slice(0,-suffix[0].length);
+      $("#pageTitle").append(small);
+    }
+    $("#guideKicker").textContent = pageConfig.kicker || "";
+    $("#siteCount").textContent = sites.length + " 个站点";
+    $("#guideDate").textContent = $("#updatedTime").textContent ? "最近更新 · " + $("#updatedTime").textContent : "";
+    if (location.protocol !== "file:") initVisitCounter();
+    else if ($("#visitCounter")) $("#visitCounter").title = "本地预览无法读取线上浏览量";
     initDomainBanner();
+    $("#bannerHost").textContent = $("#domainBannerLink").textContent;
     renderDevelopingPages();
+    let compact = matchMedia("(max-width:580px)").matches;
+    try { compact = (localStorage.getItem("xjtu-compact") ?? String(compact)) === "true"; } catch {}
+    document.body.classList.toggle("compact",compact);
+    $("#density").setAttribute("aria-pressed",String(compact));
     renderStats();
     renderContent();
-    refreshResponsiveDetails();
   </script>
 </body>
 </html>

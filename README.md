@@ -6,7 +6,9 @@
 
 ## 页面
 
-- `index.html`：西交常用网站汇总，支持关键词搜索、分类和标签筛选、短域名展示、完整网址复制，以及内网 WebVPN 快捷访问入口。
+- `index.html` 提供关键词搜索、分类与标签筛选、收藏和浅色／深色切换。手机端分区标题随列表滚动交接，站点卡片显示短域名或自定义入口名称，并提供打开、复制完整地址及适用的 WebVPN 操作。
+- `_worker.js` 和 `_routes.json` 为本站的 `/api/visits` 提供只读统计接口。
+- `cloudflare/visit-sync/` 提供独立统计 Worker 的源码和脱敏配置模板，`migrations/` 提供公开数据库结构。
 - `404.html`：让不存在的路径明确返回 404，避免把首页误作敏感文件的成功响应。
 - `assets/`：客户端图片和图标资源。
 - `SECURITY.md`：安全问题的非公开报告方式和仓库安全边界。
@@ -36,28 +38,6 @@ python -m http.server 8000
 随后访问 `http://localhost:8000/`。
 
 本地静态服务器不会提供 Cloudflare D1 绑定，因此页脚浏览量会显示为 `--`，这是预期行为。
-
-### 手动发布
-
-Cloudflare Pages 的拖拽上传仍然可用，但必须上传本目录整体，不能只把 `index.html` 作为一次完整部署。至少应保留 `index.html`、`assets/`、`_worker.js`、`_routes.json` 和 `_headers`；Cloudflare Dashboard 中的 `VISITS_DB` 绑定无需每次重建。
-
-拖拽本目录只会更新 Pages 网站和只读 API，不会创建或重建独立的定时统计 Worker。已有的统计 Worker 会继续运行；首次部署或 Fork 本项目时，需要按下一节单独配置一次。
-
-生产环境使用的真实 `wrangler.toml`、Wrangler 缓存和 Secret 不属于本公开仓库。仓库只提供脱敏的 `wrangler.example.toml`，Fork 使用者需要配置自己的 Pages 项目和 D1 数据库。
-
-## 浏览量统计部署
-
-统计链路为：Cloudflare GraphQL Visits → 定时 Worker → D1 → Pages `_worker.js` → 页面底部。它按 Asia/Shanghai 自然日保存每日 Visits，同一日期使用 UPSERT，重复运行不会重复累加；每次还会补齐最早的缺失日期并复核最近三天。
-
-首次复用时：
-
-1. 创建 D1 数据库，将 `wrangler.example.toml` 复制为本地 `wrangler.toml` 并配置 Pages 的 `VISITS_DB` 绑定。
-2. 应用 `migrations/0001_visit_counter.sql`，再用你自己网站的历史基线和起始日期初始化 `visit_counter`。本仓库刻意不提供本站生产基线。
-3. 将 `cloudflare/visit-sync/wrangler.example.toml` 复制为同目录下的 `wrangler.toml`，替换 Worker 名称、Zone ID、域名、同步起始日期、D1 ID 和 Analytics Engine 数据集名称。
-4. 创建仅限目标站点的 Cloudflare API Token，至少授予 `Account Analytics: Read` 和 `Zone Analytics: Read`，然后执行 `wrangler secret put CLOUDFLARE_ANALYTICS_TOKEN` 写入加密 Secret；不要把 Token 写进配置文件。
-5. 在 `cloudflare/visit-sync` 目录执行 `wrangler deploy`。示例 Cron `15 18 * * *` 使用 UTC，即北京时间次日 02:15。
-
-判断同步是否真正成功时，应查询 D1 的 `daily_visits`、`visit_sync_runs` 和 `visit_counter`，不能只依据 Cron 列表中的表面状态。
 
 ## 安全
 

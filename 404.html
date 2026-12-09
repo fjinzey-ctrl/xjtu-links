@@ -2,16 +2,43 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>页面未找到 | 西交常用网站汇总</title>
-  <link rel="icon" href="/assets/xjtu-links-icon.svg" type="image/svg+xml">
+  <base href="/">
+  <script>
+    // A nested HTTP 404 resolves from the site root. A local preview uses its own folder.
+    if (location.protocol === "file:") {
+      document.querySelector("base").setAttribute("href", "./");
+    }
+    try {
+      if (localStorage.getItem("xjtu-links-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch {}
+  </script>
+  <link rel="icon" href="assets/xjtu-links-icon.svg" type="image/svg+xml">
   <style>
     :root {
       color-scheme: light;
-      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-      color: #201d1a;
-      background: #f4efea;
+      --bg: #f5f6f9;
+      --paper: #fff;
+      --ink: #20212b;
+      --muted: #565c69;
+      --red: #a32140;
+      --line: #dfe1e8;
+      --tint: #fbe8ec;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #16171e;
+      --paper: #21222b;
+      --ink: #f6f4f6;
+      --muted: #bcbeca;
+      --red: #ff9eb1;
+      --line: #424450;
+      --tint: #4b2535;
     }
 
     * { box-sizing: border-box; }
@@ -19,67 +46,111 @@
     body {
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: #f4efea;
+      background: var(--bg);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    .shell {
+      width: min(1200px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    header {
+      padding-top: env(safe-area-inset-top, 0px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 62px;
+      color: var(--ink);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      text-decoration: none;
     }
 
     main {
-      width: min(560px, 100%);
-      padding: 36px;
-      border: 1px solid #dfd4c9;
-      border-left: 5px solid #b92d25;
-      border-radius: 8px;
-      background: #fffdfb;
-      box-shadow: 0 14px 36px rgba(55, 42, 31, 0.08);
+      width: min(34rem, 100%);
+      margin: clamp(24px, 8vw, 84px) auto 32px;
+      padding: clamp(20px, 5vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
     }
 
     .code {
-      margin: 0 0 10px;
-      color: #b92d25;
-      font-size: 1rem;
-      font-weight: 700;
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--tint);
+      color: var(--red);
+      font: 600 .9rem/1.55 ui-monospace, Consolas, monospace;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.7rem, 8vw, 2.5rem);
-      line-height: 1.2;
-      letter-spacing: 0;
+      font-size: clamp(1.5rem, 5vw, 2.15rem);
+      line-height: 1.25;
+      letter-spacing: -.03em;
     }
 
-    p {
-      margin: 18px 0 28px;
-      color: #6e6259;
-      line-height: 1.8;
+    .message {
+      margin: 12px 0 22px;
+      color: var(--muted);
+      line-height: 1.65;
     }
 
-    a {
+    .return-home {
       display: inline-flex;
       min-height: 44px;
       align-items: center;
       justify-content: center;
-      padding: 0 20px;
-      border-radius: 6px;
-      color: #fff;
-      background: #2b2824;
-      font-weight: 700;
+      padding: 6px 14px;
+      border: 1px solid var(--red);
+      border-radius: 8px;
+      color: var(--paper);
+      background: var(--red);
+      font-weight: 650;
       text-decoration: none;
     }
 
+    .return-home:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     a:focus-visible {
-      outline: 3px solid rgba(185, 45, 37, 0.28);
-      outline-offset: 3px;
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 800px) {
+      .shell { width: calc(100% - 28px); }
+      .brand { min-height: 55px; font-size: 1rem; gap: 6px; }
+      .brand img { width: 26px; height: 26px; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <p class="code">404</p>
-    <h1>没有找到这个页面</h1>
-    <p>链接可能已经变更，或输入的网址有误。你可以返回网站首页继续查找需要的入口。</p>
-    <a href="/">返回首页</a>
-  </main>
+  <header class="shell">
+    <a class="brand" href="index.html" aria-label="XJTU Links 首页">
+      <img src="assets/xjtu-links-icon.svg" alt="" width="30" height="30">
+      XJTU Links
+    </a>
+  </header>
+  <div class="shell">
+    <main>
+      <p class="code">404</p>
+      <h1>没有找到这个页面</h1>
+      <p class="message">链接可能已变更，或输入的网址有误。你可以回到首页继续查找站点。</p>
+      <a class="return-home" href="index.html">返回首页</a>
+    </main>
+  </div>
 </body>
 </html>
